@@ -100,9 +100,7 @@ export default function BootScreen({ onEnter }) {
         <div className="welcome-banner">WELCOME TO</div>
         <header className="boot-header">
           <div className="boot-title">{SYSTEM_IDENTITY.name}</div>
-          <div className="boot-subtitle">
-            {started ? "SYSTEM INITIALIZATION" : "SYSTEM STANDBY"}
-          </div>
+          {started && <div className="boot-subtitle">SYSTEM INITIALIZATION</div>}
         </header>
 
         {!started ? (
