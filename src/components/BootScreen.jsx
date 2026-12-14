@@ -107,7 +107,7 @@ export default function BootScreen({ onEnter, onStart }) {
         <div className="welcome-banner">{words("WELCOME TO")}</div>
         <header className="boot-header">
           <div className="boot-title">{SYSTEM_IDENTITY.name}</div>
-          {started && <div className="boot-subtitle">{words("SYSTEM INITIALIZATION")}</div>}
+          {started && <div className="boot-subtitle" data-impact="">{words("SYSTEM INITIALIZATION")}</div>}
         </header>
 
         {!started ? (
@@ -124,7 +124,7 @@ export default function BootScreen({ onEnter, onStart }) {
             <button
               type="button"
               className="start-button"
-              onClick={startSystem}
+              onClick={startSystem} disabled={startExiting}
             >
               <span>{words("START SYSTEM")}</span>
               <span className="start-button-arrow">→</span>
@@ -136,7 +136,7 @@ export default function BootScreen({ onEnter, onStart }) {
           <>
             <section className="boot-modules">
               {BOOT_MODULES.map((module, index) => (
-                <div className={`boot-flight ${currentModule>=index||completedModules.includes(index)?"landed":""}`} key={module.name} style={{"--flight-index":index,"--flight-x":index%2?"65vw":"-65vw"}}><BootModule
+                <div data-impact="" className={`boot-flight ${currentModule>=index||completedModules.includes(index)?"landed":""}`} key={module.name} style={{"--flight-index":index,"--flight-x":index%2?"65vw":"-65vw"}}><BootModule
                   key={module.name}
                   module={module}
                   progress={moduleProgress[index]}
@@ -149,7 +149,7 @@ export default function BootScreen({ onEnter, onStart }) {
             <section
               className={`ready-message ${systemReady ? "visible" : ""}`}
             >
-              <div className="system-status">
+              <div className="system-status" data-impact="">
                 <span className="status-dot" />
                 {words("SYSTEM READY")}
               </div>
@@ -158,11 +158,11 @@ export default function BootScreen({ onEnter, onStart }) {
                 /*
                   <h1>{SYSTEM_IDENTITY.owner}</h1>
                   <p>{SYSTEM_IDENTITY.role}</p>*/
-                  <div className="boot-identity">
+                  <div className="boot-identity" data-impact="">
                     <button
                     type="button"
                     className="enter-button"
-                    onClick={()=>{if(exiting)return;setExiting(true);onEnter();}}
+                    disabled={exiting} onClick={()=>{if(exiting)return;setExiting(true);onEnter();}}
                   >
                     <span>{words("ENTER ARCHIVE")}</span>
                     <span className="start-button-arrow">→</span>
