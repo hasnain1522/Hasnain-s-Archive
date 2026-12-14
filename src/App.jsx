@@ -64,6 +64,8 @@ function resumeHome(){try{return resume()&&!sessionStorage.getItem("archive-modu
 function resume(){try{return sessionStorage.getItem("archive-page")==="archive";}catch{return false;}}
 export default function App(){
  const intro=useRef(null);
+ const introContext=useRef(null);
+ const introActive=useRef(false);
  const theme=useRef(null);
  const pending=useRef(false);
  const [entered,setEntered]=useState(resume);
@@ -80,11 +82,40 @@ export default function App(){
      setAwaiting(false);setArriving(true);
    }).catch(error=>{console.error("Archive soundtrack playback failed",error);setAwaiting(false);setArriving(true);}).finally(()=>{pending.current=false;});
  };
+ const stopMusic=()=>{
+   introActive.current=false;
+   intro.current?.pause();
+   if(introContext.current){introContext.current.close().catch(()=>{});introContext.current=null;}
+ };
  const startMusic=()=>{
-   if(!intro.current){intro.current=new Audio("/sounds/voice/Intro.mp3");intro.current.loop=true;intro.current.volume=.55;}
-   intro.current.play().catch(error=>console.error("Boot soundtrack playback failed",error));
+   if(introActive.current)return;
+   introActive.current=true;
+   const url="/sounds/voice/Intro.mp3";
+   const fallback=()=>{
+     if(!introActive.current)return;
+     const audio=new Audio(url);audio.loop=true;audio.volume=.55;intro.current=audio;
+     audio.play().catch(error=>console.error("Boot soundtrack playback failed",error));
+   };
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context){fallback();return;}
+   try{
+     const ctx=new Context();introContext.current=ctx;
+     ctx.resume().then(()=>fetch(url)).then(response=>{if(!response.ok)throw Error("Intro audio unavailable");return response.arrayBuffer();}).then(bytes=>ctx.decodeAudioData(bytes)).then(buffer=>{
+       if(!introActive.current||introContext.current!==ctx)return;
+       const overlap=Math.min(.35,buffer.duration/4);
+       const length=Math.floor((buffer.duration-overlap)*buffer.sampleRate);
+       const fade=Math.floor(overlap*buffer.sampleRate);
+       const loop=ctx.createBuffer(buffer.numberOfChannels,length,buffer.sampleRate);
+       for(let ch=0;ch<buffer.numberOfChannels;ch++){
+         const input=buffer.getChannelData(ch),output=loop.getChannelData(ch);
+         for(let i=0;i<length;i++)output[i]=i<fade?input[length+i]*Math.cos(i/fade*Math.PI/2)+input[i]*Math.sin(i/fade*Math.PI/2):input[i];
+       }
+       const source=ctx.createBufferSource();source.buffer=loop;source.loop=true;
+       const gain=ctx.createGain();gain.gain.value=.55;source.connect(gain);gain.connect(ctx.destination);source.start();
+     }).catch(error=>{console.warn("Gapless audio unavailable",error);fallback();});
+   }catch{fallback();}
  };
  useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
- const enterSystem=()=>{intro.current?.pause();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},450);};
+ const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},450);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
