@@ -11,6 +11,8 @@ html,body,#root{overflow-x:clip}
 .boot-screen .boot-title{opacity:1;filter:none;transform:none}
 .boot-screen .boot-panel{overflow:visible}
 .boot-screen .boot-word{display:inline-block;white-space:pre}
+.boot-flight,.boot-subtitle,.system-status,.boot-identity,.boot-title,.start-button{backface-visibility:hidden}
+.boot-screen .progress-fill{transform-origin:left center}
 .boot-screen .boot-header{margin-bottom:clamp(16px,4vh,36px)}
 .boot-screen .boot-module .module-name{margin-top:0}
 .boot-screen .boot-modules{gap:clamp(12px,3vh,28px)}
@@ -37,11 +39,11 @@ html,body,#root{overflow-x:clip}
 .boot-running .boot-title,.boot-launching .boot-title{animation:none}
 .boot-flight{visibility:hidden}
 .boot-flight.landed{visibility:visible}
-.boot-running:not(.boot-exiting) .boot-flight.landed,.boot-running:not(.boot-exiting) .boot-subtitle,.boot-running:not(.boot-exiting) .ready-message.visible .system-status,.boot-running:not(.boot-exiting) .boot-identity{animation:bootLand .76s cubic-bezier(.18,.75,.24,1) both}
-@keyframes bootLand{0%{opacity:0;transform:perspective(850px) translateZ(470px)}35%{opacity:1}84%{transform:perspective(850px) translateZ(-18px)}100%{opacity:1;transform:none}}
-@keyframes bootLeave{0%{opacity:1;transform:none}70%{opacity:1;transform:perspective(850px) translateZ(260px)}100%{opacity:0;transform:perspective(850px) translateZ(650px)}}
+.boot-running:not(.boot-exiting) .boot-flight.landed,.boot-running:not(.boot-exiting) .boot-subtitle,.boot-running:not(.boot-exiting) .ready-message.visible .system-status,.boot-running:not(.boot-exiting) .boot-identity{animation:bootLand .68s cubic-bezier(.22,.76,.28,1) both}
+@keyframes bootLand{0%{opacity:0;transform:translate3d(0,0,0) scale(1.7)}30%{opacity:1}85%{transform:translate3d(0,0,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes bootLeave{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}65%{opacity:1;transform:translate3d(0,0,0) scale(1.23)}100%{opacity:0;transform:translate3d(0,0,0) scale(1.85)}}
 .boot-launching .boot-word,.boot-exiting .boot-word{animation:wordLeave .45s ease-in both;animation-delay:calc(var(--word-index)*.07s)}
-@keyframes wordLeave{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.35)}}
+@keyframes wordLeave{0%{opacity:1}100%{opacity:0}}
 .boot-exiting .boot-flight,.boot-exiting .boot-subtitle,.boot-exiting .system-status,.boot-exiting .boot-identity,.boot-exiting .system-version,.boot-exiting .boot-title{animation:bootLeave .7s ease-in both}
 .boot-exiting .boot-flight{animation-delay:calc(var(--flight-index)*.18s)}
 .boot-exiting .system-status{animation-delay:.55s}
