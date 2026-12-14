@@ -4,6 +4,8 @@ import CommandCenter from "./components/CommandCenter";
 import ErrorBoundary from "./components/ErrorBoundary";
 
 const styles = `
+.boot-screen .boot-title { filter:none !important; opacity:1; }
+
 .boot-screen .start-scan { display:none !important; }
 .boot-screen .ready-message { position:relative !important; display:flex !important; flex-direction:column !important; align-items:center !important; gap:24px !important; height:auto !important; min-height:0 !important; }
 .boot-screen .ready-message .system-status, .boot-screen .ready-message .boot-identity, .boot-screen .ready-message .enter-button { position:static !important; inset:auto !important; transform:none !important; margin:0 !important; }
@@ -40,7 +42,7 @@ const styles = `
 .archive-arriving .command-module:nth-child(5) { animation-delay:calc(13.2907s * var(--archive-scale, 1)); }
 .archive-arriving .command-module:nth-child(6) { animation-delay:calc(13.9552s * var(--archive-scale, 1)); }
 .archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module { animation-duration:calc(5.9808s * var(--archive-scale, 1)); }
-@keyframes archiveReveal { 0%{opacity:0;transform:translate3d(0,18px,0)} 100%{opacity:1;transform:none} }
+@keyframes archiveReveal { 0%{opacity:0;transform:translate3d(0,18px,0);filter:grayscale(1)} 35%{opacity:1;filter:grayscale(1)} 100%{opacity:1;transform:none;filter:grayscale(0)} }
 html,body,#root { overflow-x:clip; }
 .command-shell,.command-view-active,.command-center { height:auto !important; max-height:none !important; overflow:visible !important; }
 .command-center { overflow-x:clip !important; }
@@ -95,6 +97,14 @@ html,body,#root { overflow-x:clip; }
 .resume-click { display:inline-block; }
 @media(pointer:coarse){.resume-touch{display:inline-block}.resume-click{display:none}}
 @media(prefers-reduced-motion:reduce){ .archive-resume span { animation:none; } .boot-screen .welcome-banner { animation:none !important; opacity:1 !important; } .boot-screen *, .archive-arriving * { animation-duration:.01ms !important; animation-delay:0ms !important; } }
+.boot-screen .boot-title{animation: titleClear 1.2s 1.5s both!important;filter:none!important;transform:none!important}
+@keyframes titleClear{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.boot-screen.boot-running .boot-title{animation:none!important;opacity:1}
+.boot-screen.boot-exiting .boot-title{animation:flightOut .65s 1.1s both!important}
+.boot-screen .ready-message.visible .system-status{animation:flightIn .7s cubic-bezier(.15,.75,.3,1) both}
+.boot-screen .ready-message .boot-identity{animation:flightIn .7s cubic-bezier(.15,.75,.3,1) both}
+.boot-screen .boot-word{white-space:pre}
+.boot-screen .ready-message .system-status{gap:6px}
 `;
 function resumeHome(){try{return resume()&&!sessionStorage.getItem("archive-module");}catch{return false;}}
 function resume(){try{return sessionStorage.getItem("archive-page")==="archive";}catch{return false;}}
@@ -158,7 +168,7 @@ export default function App(){
      }).catch(error=>{console.warn("Gapless audio unavailable",error);fallback();});
    }catch{fallback();}
  };
- useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
+ useEffect(()=>{if(!arriving)return;if(!entered)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration,entered]);
  const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},2850);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
