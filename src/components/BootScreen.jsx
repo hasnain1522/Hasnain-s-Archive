@@ -6,7 +6,7 @@ import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export default function BootScreen({ onEnter }) {
+export default function BootScreen({ onEnter, onStart }) {
   const cancelledRef = useRef(false);
   const startedRef = useRef(false);
 
@@ -29,6 +29,7 @@ export default function BootScreen({ onEnter }) {
 
     // This click is the explicit browser gesture that unlocks audio.
     startedRef.current = true;
+    onStart?.();
     audioEngine.unlock();
     setStarted(true);
 
