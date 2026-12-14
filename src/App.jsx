@@ -66,10 +66,10 @@ html,body,#root { overflow-x:clip; }
 .boot-launching .start-button { animation-delay:.4s !important; }
 .boot-launching .start-hint { animation-delay:.6s !important; }
 .boot-launching .system-version { animation-delay:.8s !important; }
-@keyframes flightOut { from{opacity:1;transform:translate(0,0) scale(1)} to{opacity:0;transform:translate(0,-45vh) scale(1.5)} }
+@keyframes flightOut { 0%{opacity:1;transform:perspective(650px) translateZ(0);filter:blur(0)} 65%{opacity:1;transform:perspective(650px) translateZ(300px);filter:blur(1px)} 100%{opacity:0;transform:perspective(650px) translateZ(580px);filter:blur(7px)} }
 .boot-flight { visibility:hidden; }
 .boot-flight.landed { visibility:visible; animation:flightIn .55s cubic-bezier(.15,.75,.3,1) both; }
-@keyframes flightIn { 0%{opacity:0;transform:translateX(var(--flight-x,0)) scale(1.45)} 75%{opacity:1;transform:translateX(0) scale(.97)} 100%{opacity:1;transform:none} }
+@keyframes flightIn { 0%{opacity:0;transform:perspective(650px) translateZ(580px);filter:blur(7px)} 25%{opacity:1;filter:blur(2px)} 82%{opacity:1;transform:perspective(650px) translateZ(-18px);filter:blur(0)} 100%{opacity:1;transform:none;filter:none} }
 .boot-running .boot-subtitle,.boot-running .ready-message.visible .system-status,.boot-running .boot-identity,.boot-running .system-version { animation:flightIn .55s ease-out both; --flight-x:40vw; }
 .boot-cracks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
 .boot-cracks path { fill:none; stroke:rgba(190,225,240,.36); stroke-width:1; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; }
@@ -83,6 +83,10 @@ html,body,#root { overflow-x:clip; }
 .boot-exiting .boot-title { animation-delay:1.1s !important; }
 .boot-exiting .boot-cracks .crack-hit path { animation:crackHeal .9s var(--crack-delay) ease-in both; }
 @keyframes crackHeal { from{stroke-dashoffset:0} to{stroke-dashoffset:1} }
+.boot-word { display:inline-block; }
+.boot-launching .boot-word,.boot-exiting .boot-word { animation:flightOut .65s ease-in both; animation-delay:calc(var(--word-index)*.11s); }
+.boot-flight.landed .boot-word { animation:flightIn .55s ease-out both; animation-delay:calc(var(--word-index)*.09s); }
+.boot-exiting .boot-flight .boot-word { animation:flightOut .65s ease-in both; animation-delay:calc(var(--flight-index)*.18s + var(--word-index)*.11s); }
 @media(max-width:600px){.boot-screen .ready-message{grid-template-columns:1fr !important;}.boot-screen .ready-message .boot-identity{grid-column:1;}.boot-screen .ready-message .system-status{grid-column:1;}.boot-screen .boot-title{font-size:clamp(1.5rem,7vw,3rem);}}
 @media(prefers-reduced-motion:reduce){.boot-cracks{display:none}}
 .archive-resume { position:fixed; inset:0; z-index:9999; width:100%; height:100%; border:0; background:#050608; color:#d9c28b; font:inherit; letter-spacing:.16em; cursor:pointer; padding:24px; }
@@ -139,13 +143,20 @@ export default function App(){
      const ctx=new Context();introContext.current=ctx;
      ctx.resume().then(()=>fetch(url)).then(response=>{if(!response.ok)throw Error("Intro audio unavailable");return response.arrayBuffer();}).then(bytes=>ctx.decodeAudioData(bytes)).then(buffer=>{
        if(!introActive.current||introContext.current!==ctx)return;
-       const overlap=Math.min(.35,buffer.duration/4);
-       const length=Math.floor((buffer.duration-overlap)*buffer.sampleRate);
+       // Remove quiet padding before constructing a continuous PCM loop.
+       let first=0,last=buffer.length;
+       const samples=buffer.getChannelData(0), windowSize=Math.max(1,Math.floor(buffer.sampleRate*.02));
+       const audible=(start)=>{let sum=0;for(let i=start;i<Math.min(start+windowSize,samples.length);i++)sum+=samples[i]*samples[i];return Math.sqrt(sum/windowSize)>.012;};
+       while(first+windowSize<last&&!audible(first))first+=windowSize;
+       while(last-windowSize>first&&!audible(last-windowSize))last-=windowSize;
+       const trimmed=last-first;
+       const overlap=Math.min(1.2,trimmed/buffer.sampleRate/4);
+       const length=trimmed-Math.floor(overlap*buffer.sampleRate);
        const fade=Math.floor(overlap*buffer.sampleRate);
        const loop=ctx.createBuffer(buffer.numberOfChannels,length,buffer.sampleRate);
        for(let ch=0;ch<buffer.numberOfChannels;ch++){
          const input=buffer.getChannelData(ch),output=loop.getChannelData(ch);
-         for(let i=0;i<length;i++)output[i]=i<fade?input[length+i]*Math.cos(i/fade*Math.PI/2)+input[i]*Math.sin(i/fade*Math.PI/2):input[i];
+         for(let i=0;i<length;i++)output[i]=i<fade?input[first+length+i]*Math.cos(i/fade*Math.PI/2)+input[first+i]*Math.sin(i/fade*Math.PI/2):input[first+i];
        }
        const source=ctx.createBufferSource();source.buffer=loop;source.loop=true;
        const gain=ctx.createGain();gain.gain.value=.55;source.connect(gain);gain.connect(ctx.destination);source.start();
@@ -153,6 +164,6 @@ export default function App(){
    }catch{fallback();}
  };
  useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
- const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},1800);};
+ const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},2600);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
