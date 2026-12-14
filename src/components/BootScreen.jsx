@@ -50,6 +50,7 @@ export default function BootScreen({ onEnter, onStart }) {
 
         setCurrentModule(index);
         const startTime = performance.now();
+        let lastPaint = -Infinity;
 
         await new Promise((resolve) => {
           const animate = (now) => {
@@ -60,11 +61,15 @@ export default function BootScreen({ onEnter, onStart }) {
               Math.round(((now - startTime) / BOOT_TIMING.moduleLoad) * 100)
             );
 
-            setModuleProgress((previous) => {
-              const next = [...previous];
-              next[index] = progress;
-              return next;
-            });
+            if (progress === 100 || now - lastPaint >= 90) {
+              lastPaint = now;
+              setModuleProgress((previous) => {
+                if (previous[index] === progress) return previous;
+                const next = [...previous];
+                next[index] = progress;
+                return next;
+              });
+            }
 
             if (progress < 100) {
               requestAnimationFrame(animate);
