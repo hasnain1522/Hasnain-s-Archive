@@ -46,6 +46,8 @@ const styles = `
  75% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:grayscale(.35); translate:0 5px; }
  100% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:none; translate:0 0; }
 }
+.boot-screen.boot-exiting .boot-panel, .boot-screen .system-start.start-exiting { animation: archiveZoomOut .45s ease-in both !important; pointer-events:none; }
+@keyframes archiveZoomOut { from { opacity:1; transform:scale(1); } to { opacity:0; transform:scale(.72); } }
 .archive-resume { position:fixed; inset:0; z-index:9999; width:100%; height:100%; border:0; background:#050608; color:#d9c28b; font:inherit; letter-spacing:.16em; cursor:pointer; padding:24px; }
 .archive-resume span { animation: resumeReveal 1.8s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes resumeReveal {
@@ -71,18 +73,18 @@ export default function App(){
  const playTheme=()=>{
    if(pending.current)return;
    pending.current=true;
-   if(!theme.current){theme.current=new Audio("/sounds/main_theme.mp3");theme.current.volume=.8;theme.current.loop=false;}
+   if(!theme.current){theme.current=new Audio("/sounds/voice/main_theme.mp3");theme.current.volume=.8;theme.current.loop=false;}
    const audio=theme.current;
    audio.play().then(()=>{
      if(Number.isFinite(audio.duration))setDuration(Math.max(0,(audio.duration-2)*1000));
      setAwaiting(false);setArriving(true);
-   }).catch(()=>setAwaiting(true)).finally(()=>{pending.current=false;});
+   }).catch(error=>{console.error("Archive soundtrack playback failed",error);setAwaiting(false);setArriving(true);}).finally(()=>{pending.current=false;});
  };
  const startMusic=()=>{
-   if(!intro.current){intro.current=new Audio("/sounds/intro.mp3");intro.current.loop=true;intro.current.volume=.25;}
-   intro.current.play().catch(()=>{});
+   if(!intro.current){intro.current=new Audio("/sounds/voice/Intro.mp3");intro.current.loop=true;intro.current.volume=.55;}
+   intro.current.play().catch(error=>console.error("Boot soundtrack playback failed",error));
  };
  useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
- const enterSystem=()=>{intro.current?.pause();try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(true);playTheme();};
+ const enterSystem=()=>{intro.current?.pause();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},450);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
