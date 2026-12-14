@@ -1,4 +1,4 @@
-const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{" "}</span>);
+const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{i < String(value).split(" ").length-1?"\u00a0":""}</span>);
 function BootModule({ module, progress, completed, active }) {
   const isOnline = completed || progress >= 100;
 
