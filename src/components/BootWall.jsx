@@ -14,7 +14,7 @@ export default function BootWall({exiting}){
     const hit=document.createElement("div");hit.className="wall-impact";
     hit.style.left=(a.left+a.width/2-b.left)+"px";hit.style.top=(a.top+a.height/2-b.top)+"px";
     hit.style.width=Math.min(300,Math.max(90,a.width))+"px";
-    hit.innerHTML='<svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M8 57L48 48 68 64 92 39 118 55 151 42 181 63 212 43 246 55 290 38 M68 64L55 91 30 104 M92 39L82 14 48 5 M151 42L142 16 166 3 M181 63L192 88 228 110 M246 55L263 81 298 92 M118 55L129 86 109 112" /></svg>';
+    hit.innerHTML='<svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M30 55L68 55 68 40 102 40 110 62 148 62 148 49 182 49 190 68 224 68 224 54 272 54 M68 55L62 80 34 80 M102 40L96 20 76 20 M148 62L155 90 180 90 M224 68L232 95 264 95" /></svg>';
     for(let i=0;i<6;i++){const chip=document.createElement("i");chip.style.setProperty("--dx",((i-2.5)*24)+"px");chip.style.setProperty("--spin",((i%2?1:-1)*(90+i*35))+"deg");chip.style.left=(15+i*13)+"%";chip.style.width=(5+i%3*4)+"px";chip.style.animationDelay=i*.035+"s";hit.append(chip);}
     wall.append(hit);
    },480);timers.add(timer);
