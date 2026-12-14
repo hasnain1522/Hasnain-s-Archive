@@ -27,49 +27,55 @@ const styles = `
 .boot-screen .start-description { animation-delay:3s; }
 .boot-screen .start-button { animation-delay:3.4s; }
 .boot-screen .start-hint { animation-delay:3.8s; }
-.archive-arriving .system-context-right { animation-delay:0.6645s; }
-.archive-arriving .hero-copy h1 { animation-delay:1.6613s; }
-.archive-arriving .command-hero-photo-wrap { animation-delay:3.8211s; }
-.archive-arriving .hero-role { animation-delay:5.9808s; }
-.archive-arriving .hero-description { animation-delay:7.6421s; }
-.archive-arriving .section-heading { animation-delay:9.3035s; }
-.archive-arriving .command-module { animation-delay:10.6325s; }
-.archive-arriving .command-module:nth-child(2) { animation-delay:11.2971s; }
-.archive-arriving .command-module:nth-child(3) { animation-delay:11.9616s; }
-.archive-arriving .command-module:nth-child(4) { animation-delay:12.6261s; }
-.archive-arriving .command-module:nth-child(5) { animation-delay:13.2907s; }
-.archive-arriving .command-module:nth-child(6) { animation-delay:13.9552s; }
-.archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module { animation-duration:5.9808s; }
+.archive-arriving .system-context-right { animation-delay:calc(0.6645s * var(--archive-scale, 1)); }
+.archive-arriving .hero-copy h1 { animation-delay:calc(1.6613s * var(--archive-scale, 1)); }
+.archive-arriving .command-hero-photo-wrap { animation-delay:calc(3.8211s * var(--archive-scale, 1)); }
+.archive-arriving .hero-role { animation-delay:calc(5.9808s * var(--archive-scale, 1)); }
+.archive-arriving .hero-description { animation-delay:calc(7.6421s * var(--archive-scale, 1)); }
+.archive-arriving .section-heading { animation-delay:calc(9.3035s * var(--archive-scale, 1)); }
+.archive-arriving .command-module { animation-delay:calc(10.6325s * var(--archive-scale, 1)); }
+.archive-arriving .command-module:nth-child(2) { animation-delay:calc(11.2971s * var(--archive-scale, 1)); }
+.archive-arriving .command-module:nth-child(3) { animation-delay:calc(11.9616s * var(--archive-scale, 1)); }
+.archive-arriving .command-module:nth-child(4) { animation-delay:calc(12.6261s * var(--archive-scale, 1)); }
+.archive-arriving .command-module:nth-child(5) { animation-delay:calc(13.2907s * var(--archive-scale, 1)); }
+.archive-arriving .command-module:nth-child(6) { animation-delay:calc(13.9552s * var(--archive-scale, 1)); }
+.archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module { animation-duration:calc(5.9808s * var(--archive-scale, 1)); }
 @keyframes archiveReveal {
  0% { opacity:0; clip-path:inset(0 100% 0 0); filter:grayscale(1) brightness(1.6); translate:0 32px; }
  40% { opacity:1; clip-path:inset(0 0 0 0); filter:grayscale(1) brightness(1.2); translate:0 20px; }
  75% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:grayscale(.35); translate:0 5px; }
  100% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:none; translate:0 0; }
 }
+.archive-resume { position:fixed; inset:0; z-index:9999; width:100%; height:100%; border:0; background:#050608; color:#d9c28b; font:inherit; letter-spacing:.16em; cursor:pointer; padding:24px; }
+.resume-touch { display:none; }
+@media(pointer:coarse){.resume-touch{display:inline}.resume-click{display:none}}
 @media(prefers-reduced-motion:reduce){ .boot-screen .welcome-banner { animation:none !important; opacity:1 !important; } .boot-screen *, .archive-arriving * { animation-duration:.01ms !important; animation-delay:0ms !important; } }
 `;
+function resumeHome(){try{return resume()&&!sessionStorage.getItem("archive-module");}catch{return false;}}
 function resume(){try{return sessionStorage.getItem("archive-page")==="archive";}catch{return false;}}
 export default function App(){
  const intro=useRef(null);
  const theme=useRef(null);
+ const pending=useRef(false);
+ const [entered,setEntered]=useState(resume);
+ const [arriving,setArriving]=useState(false);
+ const [awaiting,setAwaiting]=useState(resumeHome);
+ const [duration,setDuration]=useState(19936);
  const playTheme=()=>{
-   if(!theme.current){theme.current=new Audio("/sounds/archive-theme.mp3");theme.current.volume=.8;}
-   return theme.current.play();
+   if(pending.current)return;
+   pending.current=true;
+   if(!theme.current){theme.current=new Audio("/sounds/main_theme.mp3");theme.current.volume=.8;theme.current.loop=false;}
+   const audio=theme.current;
+   audio.play().then(()=>{
+     if(Number.isFinite(audio.duration))setDuration(Math.max(0,(audio.duration-2)*1000));
+     setAwaiting(false);setArriving(true);
+   }).catch(()=>setAwaiting(true)).finally(()=>{pending.current=false;});
  };
- useEffect(()=>{
-   if(!resume())return;
-   try{if(sessionStorage.getItem("archive-module"))return;}catch{}
-   const retry=()=>{playTheme().then(()=>window.removeEventListener("pointerdown",retry)).catch(()=>{});};
-   playTheme().catch(()=>window.addEventListener("pointerdown",retry));
-   return ()=>window.removeEventListener("pointerdown",retry);
- },[]);
  const startMusic=()=>{
    if(!intro.current){intro.current=new Audio("/sounds/intro.mp3");intro.current.loop=true;intro.current.volume=.25;}
    intro.current.play().catch(()=>{});
  };
- const [entered,setEntered]=useState(resume);
- const [arriving,setArriving]=useState(resume);
- useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),19936);return ()=>clearTimeout(timer);},[arriving]);
- const enterSystem=()=>{intro.current?.pause();playTheme().catch(()=>{});try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setArriving(true);setEntered(true);};
- return <ErrorBoundary><style>{styles}</style>{entered?<div className={arriving?"archive-arriving":undefined}><CommandCenter/></div>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
+ useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
+ const enterSystem=()=>{intro.current?.pause();try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(true);playTheme();};
+ return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
