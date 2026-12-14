@@ -1,3 +1,4 @@
+import MetallicName from "../MetallicName";
 import { SYSTEM_IDENTITY } from "../../data/systemIdentity";
 import { IDENTITY_FOCUS, PERSONAL_INFO, HOBBIES, EDUCATION, IDENTITY_TIMELINE } from "../../data/identityData";
 import "../../styles/identity-core.css";
@@ -10,7 +11,7 @@ export default function IdentityCore({ onBack }) {
     </header>
     <section className="identity-hero"><span className="identity-index">01 / IDENTITY CORE</span>
       <div className="identity-hero-content">
-      <div className="identity-hero-info"><h1>{SYSTEM_IDENTITY.owner}</h1>
+      <div className="identity-hero-info"><MetallicName name={SYSTEM_IDENTITY.owner}/>
         <p className="identity-role">{SYSTEM_IDENTITY.role}</p>
         <div className="identity-personal-info"><div><span>TRAITS</span><strong>{PERSONAL_INFO.Traits}</strong></div></div></div>
         <div className="identity-hero-photo"><img src="/profile.jpeg" alt="Mohammed Hasnain"/></div></div>
