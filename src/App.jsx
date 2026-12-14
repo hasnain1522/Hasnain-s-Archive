@@ -9,6 +9,12 @@ const styles = `
 .archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module {
  animation: archiveReveal 1.8s cubic-bezier(.2,.7,.2,1) both;
 }
+.boot-screen .welcome-banner { animation: archiveWelcome 1.8s cubic-bezier(.2,.7,.2,1) both !important; visibility:visible !important; }
+@keyframes archiveWelcome {
+ 0% { opacity:0; filter:grayscale(1); transform:translateY(12px); }
+ 40% { opacity:1; filter:grayscale(1); transform:translateY(6px); }
+ 100% { opacity:1; filter:grayscale(0); transform:translateY(0); }
+}
 .boot-screen .boot-title { animation-delay:.25s; }
 .boot-screen .boot-subtitle { animation-delay:.65s; }
 .boot-screen .start-description { animation-delay:1s; }
