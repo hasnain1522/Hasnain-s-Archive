@@ -15,7 +15,7 @@ function BootModule({ module, progress, completed, active }) {
       <div className="progress-track">
         <div
           className="progress-fill"
-          style={{ width: `${progress}%` }}
+          style={{ width: "100%", transform: `scaleX(${progress / 100})`, transformOrigin: "left center", transition: "transform 110ms linear" }}
         />
       </div>
     </div>
