@@ -40,12 +40,7 @@ const styles = `
 .archive-arriving .command-module:nth-child(5) { animation-delay:calc(13.2907s * var(--archive-scale, 1)); }
 .archive-arriving .command-module:nth-child(6) { animation-delay:calc(13.9552s * var(--archive-scale, 1)); }
 .archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module { animation-duration:calc(5.9808s * var(--archive-scale, 1)); }
-@keyframes archiveReveal {
- 0% { opacity:0; clip-path:inset(0 100% 0 0); filter:grayscale(1) brightness(1.6); translate:0 32px; }
- 40% { opacity:1; clip-path:inset(0 0 0 0); filter:grayscale(1) brightness(1.2); translate:0 20px; }
- 75% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:grayscale(.35); translate:0 5px; }
- 100% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:none; translate:0 0; }
-}
+@keyframes archiveReveal { 0%{opacity:0;transform:translate3d(0,18px,0)} 100%{opacity:1;transform:none} }
 html,body,#root { overflow-x:clip; }
 .command-shell,.command-view-active,.command-center { height:auto !important; max-height:none !important; overflow:visible !important; }
 .command-center { overflow-x:clip !important; }
@@ -66,10 +61,10 @@ html,body,#root { overflow-x:clip; }
 .boot-launching .start-button { animation-delay:.4s !important; }
 .boot-launching .start-hint { animation-delay:.6s !important; }
 .boot-launching .system-version { animation-delay:.8s !important; }
-@keyframes flightOut { 0%{opacity:1;transform:perspective(650px) translateZ(0);filter:blur(0)} 65%{opacity:1;transform:perspective(650px) translateZ(300px);filter:blur(1px)} 100%{opacity:0;transform:perspective(650px) translateZ(580px);filter:blur(7px)} }
+@keyframes flightOut { 0%{opacity:1;transform:scale(1)} 65%{opacity:1;transform:scale(1.35)} 100%{opacity:0;transform:scale(2.4)} }
 .boot-flight { visibility:hidden; }
 .boot-flight.landed { visibility:visible; animation:flightIn .55s cubic-bezier(.15,.75,.3,1) both; }
-@keyframes flightIn { 0%{opacity:0;transform:perspective(650px) translateZ(580px);filter:blur(7px)} 25%{opacity:1;filter:blur(2px)} 82%{opacity:1;transform:perspective(650px) translateZ(-18px);filter:blur(0)} 100%{opacity:1;transform:none;filter:none} }
+@keyframes flightIn { 0%{opacity:0;transform:scale(2.1)} 65%{opacity:1;transform:scale(.98)} 100%{opacity:1;transform:none} }
 .boot-running .boot-subtitle,.boot-running .ready-message.visible .system-status,.boot-running .boot-identity,.boot-running .system-version { animation:flightIn .55s ease-out both; --flight-x:40vw; }
 .boot-cracks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:5; }
 .boot-cracks path { fill:none; stroke:rgba(190,225,240,.36); stroke-width:1; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; }
@@ -84,9 +79,9 @@ html,body,#root { overflow-x:clip; }
 .boot-exiting .boot-cracks .crack-hit path { animation:crackHeal .9s var(--crack-delay) ease-in both; }
 @keyframes crackHeal { from{stroke-dashoffset:0} to{stroke-dashoffset:1} }
 .boot-word { display:inline-block; }
-.boot-launching .boot-word,.boot-exiting .boot-word { animation:flightOut .65s ease-in both; animation-delay:calc(var(--word-index)*.11s); }
-.boot-flight.landed .boot-word { animation:flightIn .55s ease-out both; animation-delay:calc(var(--word-index)*.09s); }
-.boot-exiting .boot-flight .boot-word { animation:flightOut .65s ease-in both; animation-delay:calc(var(--flight-index)*.18s + var(--word-index)*.11s); }
+.boot-launching .boot-word,.boot-exiting .boot-word { animation:none; }
+.boot-flight.landed .boot-word { animation:none; }
+.boot-exiting .boot-flight .boot-word { animation:none; }
 @media(max-width:600px){.boot-screen .ready-message{grid-template-columns:1fr !important;}.boot-screen .ready-message .boot-identity{grid-column:1;}.boot-screen .ready-message .system-status{grid-column:1;}.boot-screen .boot-title{font-size:clamp(1.5rem,7vw,3rem);}}
 @media(prefers-reduced-motion:reduce){.boot-cracks{display:none}}
 .archive-resume { position:fixed; inset:0; z-index:9999; width:100%; height:100%; border:0; background:#050608; color:#d9c28b; font:inherit; letter-spacing:.16em; cursor:pointer; padding:24px; }
@@ -164,6 +159,6 @@ export default function App(){
    }catch{fallback();}
  };
  useEffect(()=>{if(!arriving)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration]);
- const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},2600);};
+ const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},2850);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
