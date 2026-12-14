@@ -1,0 +1,14 @@
+.command-hero h1.metallic-name,.identity-hero h1.metallic-name{display:flex;flex-direction:column;align-items:flex-start;gap:.12em;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(1.7rem,5.1vw,5rem);line-height:1.12;letter-spacing:.015em;background:none;-webkit-text-fill-color:initial;color:#c7a35e;text-shadow:none;filter:none;min-width:0;max-width:100%;perspective:900px}
+.metallic-word{display:flex;white-space:nowrap;max-width:100%;transform-style:preserve-3d}
+.metallic-letter{position:relative;display:inline-block;isolation:isolate;transform-style:preserve-3d}
+.metallic-letter:before{content:attr(data-letter);position:absolute;inset:0;color:#79501e;-webkit-text-stroke:.025em #a37a35;text-shadow:1px 1px #a7803c,2px 2px #74501f,3px 3px #49300f,4px 4px #30200d,5px 5px #21170c,6px 6px 5px #000;z-index:-1;transform:translate(.035em,.055em)}
+.metallic-face{display:block;color:#202128;background:linear-gradient(110deg,transparent 39%,rgba(255,222,141,.85) 48%,#fff1bd 50%,rgba(255,199,84,.45) 53%,transparent 61%) 120% 0/350% 100% no-repeat,linear-gradient(175deg,#55555c 0%,#202127 19%,#08090d 48%,#25262d 73%,#111216 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.012em #c69a4e;filter:drop-shadow(0 0 1px #e7b95f);animation:metalSweep 5s 1s ease-in-out both}
+@keyframes metalSweep{0%{background-position:120% 0,0 0}100%{background-position:-20% 0,0 0}}
+.archive-arriving .hero-copy h1.metallic-cinematic{animation:none!important;opacity:1;clip-path:none;filter:none}
+.archive-arriving .metallic-cinematic .metallic-letter{animation:metalAssemble 2.8s cubic-bezier(.16,.7,.2,1) both;animation-delay:calc(.35s + var(--letter-index)*.12s)}
+.archive-arriving .metallic-cinematic .metallic-face{animation-delay:calc(2.9s + var(--letter-index)*.12s)}
+@keyframes metalAssemble{0%{opacity:0;transform:translateZ(650px) rotateY(-35deg);filter:brightness(3) blur(5px)}35%{opacity:1}80%{transform:translateZ(-12px) rotateY(0);filter:brightness(1.4)}100%{opacity:1;transform:none;filter:none}}
+.identity-hero h1.metallic-name{font-size:clamp(1.7rem,4.5vw,4rem)}
+@media(max-width:850px){.command-hero h1.metallic-name{font-size:clamp(1.4rem,4.6vw,3.5rem)}}
+@media(max-width:600px){.command-hero h1.metallic-name,.identity-hero h1.metallic-name{font-size:clamp(1.25rem,7.3vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.metallic-letter,.metallic-face{animation:none!important}}
