@@ -1,24 +1,23 @@
 .boot-screen{position:relative;isolation:isolate;background:#070809!important}
 .boot-panel{position:relative;z-index:2}
-.boot-wall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;perspective:800px;background:radial-gradient(ellipse at 50% 35%,#171613,#040506 78%)}
-.masonry{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;transform-style:preserve-3d}
-.masonry-row{display:flex;flex:1;min-height:0;gap:3px;width:112%;margin-left:-6%;transform-style:preserve-3d}
-.masonry-row.offset{transform:translateX(6.2%)}
-.masonry-brick{position:relative;flex:1;min-width:0;transform-style:preserve-3d;border-radius:2px 3px 3px 2px;background-color:#373737;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"),linear-gradient(160deg,#777570 0%,#41413e 16%,#292a29 64%,#171817 100%);background-blend-mode:soft-light,normal;box-shadow:inset 0 3px 2px #a9a59b55,inset 3px 0 3px #77756e44,inset 0 -6px 4px #080908bb,inset -4px 0 3px #050505aa,0 3px 1px #080808;}
-.masonry-brick:nth-child(3n){background-color:#222; background-blend-mode:soft-light,multiply}
-.masonry-brick:before{content:"";position:absolute;inset:3px 4px 5px;border:1px solid #b9b5a80c;border-radius:2px}
-.masonry-brick.damaged{clip-path:polygon(0 0,100% 0,100% 100%,62% 100%,48% 79%,31% 94%,0 90%);box-shadow:inset 0 3px 3px #a9a59b55,inset 0 -9px 6px #000}
-.masonry-brick.dislodged{animation:brickBreak 1.05s cubic-bezier(.45,.03,.85,.65) forwards}
-@keyframes brickBreak{0%{transform:none}16%{transform:translate3d(var(--kick),4px,32px) rotateX(-18deg)}100%{transform:translate3d(var(--kick),110vh,100px) rotateX(95deg) rotateZ(var(--angle));opacity:0}}
-.wall-torch{position:absolute;inset:-50%;background:radial-gradient(ellipse at center,#f5e0b218 0%,#0000 17%,#08090a6e 36%,#040506f8 68%);animation:torchSearch 3.1s cubic-bezier(.22,.65,.22,1) both;pointer-events:none}
-@keyframes torchSearch{0%{transform:translate(-42%,-17%) scale(.65);opacity:1}55%{transform:translate(18%,5%) scale(.8)}100%{transform:translate(0,0) scale(1.3)}}
-.wall-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#0008,transparent 28%,transparent 72%,#0008),linear-gradient(0deg,#0008,transparent 40%);pointer-events:none}
-.stone-impact{position:absolute;width:0;height:0;z-index:1;animation:dustLife 1.35s both;perspective:500px}
-.stone-impact:before{content:"";position:absolute;inset:-35px;background:radial-gradient(ellipse,#ae9e8244,transparent 65%);animation:dustPuff 650ms ease-out both}
-.stone-impact i{position:absolute;width:var(--size);height:var(--size);background:linear-gradient(145deg,#8c8880,#3f403c 45%,#111);box-shadow:inset 1px 2px #aca69a55;clip-path:polygon(8% 0,76% 8%,100% 57%,54% 100%,0 74%);animation:stoneFall 1.2s cubic-bezier(.4,0,.85,.65) both}
-@keyframes dustLife{from{opacity:1}to{opacity:0}}@keyframes dustPuff{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(2.2)}}@keyframes stoneFall{0%{transform:none}20%{transform:translate3d(var(--dx),-10px,45px)}100%{transform:translate3d(var(--dx),110vh,120px) rotate(var(--spin));opacity:0}}
-.wall-collapse .masonry-brick:not(.dislodged){animation:wallDrop 1.2s cubic-bezier(.45,.02,.85,.65) both;animation-delay:calc(1.35s + var(--delay))}
-@keyframes wallDrop{0%{transform:none;opacity:1}100%{transform:translate3d(0,125vh,100px) rotateX(55deg) rotateZ(var(--angle));opacity:0}}
-.wall-collapse .wall-torch,.wall-collapse .wall-vignette{transition:opacity .6s 1.5s;opacity:0}
-@media(max-width:600px){.masonry-row{width:160%;margin-left:-30%}.masonry-row.offset{transform:translateX(9%)}} 
-@media(prefers-reduced-motion:reduce){.wall-torch,.masonry-brick,.stone-impact,.stone-impact *{animation:none!important}.wall-collapse{display:none}}
+.boot-wall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:#070809;perspective:900px}
+.wall-surface,.masonry{position:absolute;inset:0}
+.wall-surface{transform-origin:50% 80%}
+.masonry{background-color:#141412;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='72' viewBox='0 0 192 72'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='.16' y2='1'%3E%3Cstop stop-color='%235b5953'/%3E%3Cstop offset='.12' stop-color='%23413f3b'/%3E%3Cstop offset='.8' stop-color='%232c2b28'/%3E%3Cstop offset='1' stop-color='%23181716'/%3E%3C/linearGradient%3E%3Cg id='stone'%3E%3Crect x='1.5' y='1.5' width='93' height='33' rx='1.5' fill='url(%23b)'/%3E%3Cpath d='M3 33V3H92' fill='none' stroke='%23736e62' stroke-opacity='.38'/%3E%3Cpath d='M4 33H93V5' fill='none' stroke='%23121110' stroke-width='2'/%3E%3Cpath d='M9 10l5 1m10 13 7-2m10-16 3 1m11 12 8 1m10-7 5-1m-9 16 8 1m-56 1 4-1' stroke='%23938b79' stroke-opacity='.15' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23stone'/%3E%3Cuse href='%23stone' x='96' opacity='.9'/%3E%3Cuse href='%23stone' x='-48' y='36' opacity='.94'/%3E%3Cuse href='%23stone' x='48' y='36'/%3E%3Cuse href='%23stone' x='144' y='36' opacity='.94'/%3E%3C/svg%3E");background-size:192px 72px;background-repeat:repeat}
+.wall-torch{position:absolute;inset:-18%;background:radial-gradient(ellipse at center,#f0d4a215 0%,transparent 21%,#08090a66 42%,#040506ed 76%);animation:torchSearch 2.6s cubic-bezier(.22,.65,.22,1) both}
+@keyframes torchSearch{0%{transform:translate3d(-30%,-10%,0) scale(.8);opacity:1}60%{transform:translate3d(10%,0,0) scale(.92)}100%{transform:none;opacity:.85}}
+.wall-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent 29%,transparent 71%,#0007),linear-gradient(0deg,#0006,transparent 45%)}
+.stone-impact{position:absolute;aspect-ratio:240/130;transform:translate(-50%,-50%);pointer-events:none}
+.stone-fracture{display:block;width:100%;height:100%;overflow:visible;animation:fractureAppear .18s ease-out both}
+@keyframes fractureAppear{from{opacity:0}to{opacity:1}}
+.stone-burst{position:absolute;left:50%;top:50%;width:0;height:0;animation:burstLife 1.05s linear both}
+.stone-burst b{position:absolute;width:56px;height:42px;left:-28px;top:-21px;background:radial-gradient(ellipse,#b8aa9059 0%,#887b5d29 38%,transparent 70%);animation:dustPuff .78s ease-out both}
+.stone-burst i{position:absolute;width:var(--size);height:var(--size);background:linear-gradient(135deg,#a49a86,#555147 48%,#25231f);clip-path:polygon(10% 0,86% 14%,100% 64%,48% 100%,0 68%);animation:chipFall .87s cubic-bezier(.38,.03,.75,.62) both}
+@keyframes dustPuff{0%{opacity:.85;transform:scale(.25)}35%{opacity:.65}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(1.65)}}
+@keyframes chipFall{0%{transform:none;opacity:1}18%{transform:translate3d(calc(var(--dx)*.45),-7px,0) rotate(20deg)}78%{opacity:1}100%{transform:translate3d(var(--dx),var(--fall),0) rotate(var(--spin));opacity:0}}
+@keyframes burstLife{from{opacity:1}to{opacity:1}}
+.wall-collapse .wall-surface{animation:wallDrop 1.15s 1.55s cubic-bezier(.42,.03,.83,.7) both}
+@keyframes wallDrop{0%{transform:none;opacity:1}100%{transform:translate3d(0,115%,0) rotateX(12deg);opacity:0}}
+.wall-collapse .wall-torch,.wall-collapse .wall-vignette{opacity:0;transition:opacity .6s 1.6s}
+@media(max-width:600px){.masonry{background-size:154px 58px}}
+@media(prefers-reduced-motion:reduce){.wall-torch,.wall-surface,.stone-fracture,.stone-burst,.stone-burst *{animation:none!important}.wall-collapse{display:none}}
