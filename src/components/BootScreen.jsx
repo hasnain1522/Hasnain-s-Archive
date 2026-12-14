@@ -5,7 +5,7 @@ import { audioEngine } from "../audio/AudioEngine";
 import { BOOT_MODULES, BOOT_TIMING } from "../data/bootData";
 import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 
-const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{" "}</span>);
+const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{i < String(value).split(" ").length-1?"\u00a0":""}</span>);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function BootScreen({ onEnter, onStart }) {
