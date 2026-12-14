@@ -13,7 +13,8 @@ const MODULE_COMPONENTS = {
 };
 
 export default function CommandCenter() {
-  const [active, setActive] = useState(null);
+  const [active, updateActive] = useState(()=>{try{const id=sessionStorage.getItem("archive-module");return Object.hasOwn(MODULE_COMPONENTS,id)?id:null;}catch{return null;}});
+  const setActive=(id)=>{try{if(id)sessionStorage.setItem("archive-module",id);else sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} updateActive(id);};
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
