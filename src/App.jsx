@@ -34,7 +34,7 @@ html,body,#root{overflow-x:clip}
 .boot-launching .start-hint{animation-delay:.45s}
 .boot-launching .system-version{animation-delay:.6s}
 .boot-running .welcome-banner{visibility:hidden;animation:none}
-.boot-running .boot-title{animation:none}
+.boot-running .boot-title,.boot-launching .boot-title{animation:none}
 .boot-flight{visibility:hidden}
 .boot-flight.landed{visibility:visible}
 .boot-running:not(.boot-exiting) .boot-flight.landed,.boot-running:not(.boot-exiting) .boot-subtitle,.boot-running:not(.boot-exiting) .ready-message.visible .system-status,.boot-running:not(.boot-exiting) .boot-identity{animation:bootLand .76s cubic-bezier(.18,.75,.24,1) both}
@@ -137,6 +137,6 @@ export default function App(){
    }catch{fallback();}
  };
  useEffect(()=>{if(!arriving)return;if(!entered)return;const timer=setTimeout(()=>setArriving(false),duration);return ()=>clearTimeout(timer);},[arriving,duration,entered]);
- const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);setEntered(true);setAwaiting(false);},3150);};
+ const enterSystem=()=>{stopMusic();playTheme();setTimeout(()=>{try{sessionStorage.setItem("archive-page","archive");sessionStorage.removeItem("archive-module");sessionStorage.removeItem("archive-project");}catch{} window.scrollTo(0,0);const audio=theme.current;if(audio&&!audio.paused&&Number.isFinite(audio.duration))setDuration(Math.max(250,(audio.duration-audio.currentTime-2)*1000));setEntered(true);setAwaiting(false);},3150);};
  return <ErrorBoundary><style>{styles}</style>{entered?<><div inert={awaiting?true:undefined} style={{visibility:awaiting?"hidden":undefined,"--archive-scale":duration/19936}} className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{awaiting&&<button type="button" onClick={playTheme} className="archive-resume"><span className="resume-touch">TAP ANYWHERE TO RESUME</span><span className="resume-click">CLICK ANYWHERE TO RESUME</span></button>}</>:<BootScreen onEnter={enterSystem} onStart={startMusic}/>}</ErrorBoundary>;
 }
