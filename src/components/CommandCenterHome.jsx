@@ -1,3 +1,4 @@
+import MetallicName from "./MetallicName";
 import { useState } from "react";
 import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 import { COMMAND_MODULES } from "../data/commandModules";
@@ -23,7 +24,7 @@ export default function CommandCenterHome({ onOpen }) {
       <section className="command-hero">
         <div className="command-hero-content">
           <div className="hero-copy">
-            <h1>{SYSTEM_IDENTITY.owner}</h1>
+            <MetallicName name={SYSTEM_IDENTITY.owner} cinematic/>
             <div className="command-hero-photo-wrap">
               <div className="arc-ring arc-ring-one" /><div className="arc-ring arc-ring-two" />
               <div className="command-hero-photo" onMouseMove={handlePhotoMove} onMouseLeave={() => setPhotoFocus({ x: 50, y: 50 })}>
