@@ -1,34 +1,42 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import BootScreen from "./components/BootScreen";
 import CommandCenter from "./components/CommandCenter";
 import ErrorBoundary from "./components/ErrorBoundary";
 
-const entranceStyles = `
-.archive-entry { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #050608; pointer-events: none; animation: archiveCurtain 3.2s both; overflow: hidden; }
-.archive-entry-title { font-size: clamp(2rem, 8vw, 7rem); font-weight: 900; letter-spacing: -.04em; text-align: center; background: linear-gradient(#fff,#a8afb9 55%,#555e69); background-clip: text; color: transparent; animation: archiveTitle 3.2s both; }
-.archive-entry i { position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; background: #dce7ef; box-shadow: 0 0 6px #fff; animation: archiveParticle 2.8s both; }
-.archive-arriving .command-header, .archive-arriving .hero-copy, .archive-arriving .command-module, .archive-arriving .section-heading { animation: archiveAssemble .85s 2.2s both; }
-.archive-arriving .command-module:nth-child(2n) { animation-delay: 2.35s; }
-.archive-arriving .command-module:nth-child(3n) { animation-delay: 2.5s; }
-@keyframes archiveCurtain { 0%,60% { opacity:1; } 100% { opacity:0; } }
-@keyframes archiveTitle { 0% { opacity:0; transform:scale(.7); filter:blur(12px); } 25%,55% { opacity:1; transform:scale(1); filter:blur(0); } 100% { opacity:0; transform:translateY(-35vh) scale(.65); } }
-@keyframes archiveParticle { 0%,20% { opacity:0; transform:translate(0,0); } 45% { opacity:.8; } 100% { opacity:0; transform:translate(var(--x),var(--y)); } }
-@keyframes archiveAssemble { from { opacity:0; transform:translateY(35px) scale(.97); filter:blur(5px); } to { opacity:1; transform:none; filter:none; } }
-@media (prefers-reduced-motion: reduce) { .archive-entry { display:none; } .archive-arriving * { animation-duration: .01ms !important; animation-delay:0ms !important; } }
+const styles = `
+.boot-screen .start-scan { display:none !important; }
+.boot-screen .welcome-banner, .boot-screen .boot-title, .boot-screen .boot-subtitle, .boot-screen .start-description, .boot-screen .start-button, .boot-screen .start-hint,
+.archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module {
+ animation: archiveReveal 1.25s cubic-bezier(.2,.7,.2,1) both;
+}
+.boot-screen .boot-title { animation-delay:.25s; }
+.boot-screen .boot-subtitle { animation-delay:.65s; }
+.boot-screen .start-description { animation-delay:1s; }
+.boot-screen .start-button { animation-delay:1.4s; }
+.boot-screen .start-hint { animation-delay:1.8s; }
+.archive-arriving .system-context-right { animation-delay:.2s; }
+.archive-arriving .hero-copy h1 { animation-delay:.5s; }
+.archive-arriving .command-hero-photo-wrap { animation-delay:1.15s; }
+.archive-arriving .hero-role { animation-delay:1.8s; }
+.archive-arriving .hero-description { animation-delay:2.3s; }
+.archive-arriving .section-heading { animation-delay:2.8s; }
+.archive-arriving .command-module { animation-delay:3.2s; }
+.archive-arriving .command-module:nth-child(2) { animation-delay:3.4s; }
+.archive-arriving .command-module:nth-child(3) { animation-delay:3.6s; }
+.archive-arriving .command-module:nth-child(4) { animation-delay:3.8s; }
+.archive-arriving .command-module:nth-child(5) { animation-delay:4s; }
+.archive-arriving .command-module:nth-child(6) { animation-delay:4.2s; }
+@keyframes archiveReveal {
+ 0% { opacity:0; clip-path:inset(0 100% 0 0); filter:grayscale(1) brightness(1.6); translate:0 24px; }
+ 45% { opacity:1; clip-path:inset(0 0 0 0); filter:grayscale(1) brightness(1.2); translate:0 12px; }
+ 100% { opacity:1; clip-path:inset(0 -10% 0 -10%); filter:none; translate:0 0; }
+}
+@media(prefers-reduced-motion:reduce){ .boot-screen *, .archive-arriving * { animation-duration:.01ms !important; animation-delay:0ms !important; } }
 `;
-
+function resume(){try{return sessionStorage.getItem("archive-page")==="archive";}catch{return false;}}
 export default function App(){
-  const [entered,setEntered]=useState(false);
-  const [arriving,setArriving]=useState(false);
-  useEffect(()=>{
-    if(!arriving) return;
-    const timer=setTimeout(()=>setArriving(false),3400);
-    return ()=>clearTimeout(timer);
-  },[arriving]);
-  const enterSystem=()=>{
-    window.scrollTo(0,0);
-    setArriving(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setEntered(true);
-  };
-  return <ErrorBoundary><style>{entranceStyles}</style>{entered?<><div className={arriving?"archive-arriving":undefined}><CommandCenter/></div>{arriving&&<div className="archive-entry" aria-hidden="true">{Array.from({length:72},(_,i)=><i key={i} style={{"--x":Math.cos(i*2.4)*(80+i*5)+"px","--y":Math.sin(i*2.4)*(80+i*5)+"px"}}/>)}<div className="archive-entry-title">HASNAIN’S ARCHIVE</div></div>}</>:<BootScreen onEnter={enterSystem}/>}</ErrorBoundary>;
+ const [entered,setEntered]=useState(resume);
+ const [arriving,setArriving]=useState(false);
+ const enterSystem=()=>{try{sessionStorage.setItem("archive-page","archive");}catch{} window.scrollTo(0,0);setArriving(true);setEntered(true);};
+ return <ErrorBoundary><style>{styles}</style>{entered?<div className={arriving?"archive-arriving":undefined}><CommandCenter/></div>:<BootScreen onEnter={enterSystem}/>}</ErrorBoundary>;
 }
