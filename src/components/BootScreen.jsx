@@ -20,6 +20,7 @@ export default function BootScreen({ onEnter, onStart }) {
   const [showIdentity, setShowIdentity] = useState(false);
 
   useEffect(() => {
+    cancelledRef.current=false;
     return () => {
       cancelledRef.current = true;
       audioEngine.stop();
@@ -94,11 +95,16 @@ export default function BootScreen({ onEnter, onStart }) {
       setShowIdentity(true);
     };
 
-    setTimeout(()=>{setStarted(true);boot();},450);
+    setTimeout(()=>{setStarted(true);boot();},1500);
   };
 
   return (
-    <main className={`boot-screen ${exiting?"boot-exiting":""}`}>
+    <main className={`boot-screen ${exiting?"boot-exiting":""} ${startExiting&&!started?"boot-launching":""} ${started?"boot-running":""}`}>
+      <svg className="boot-cracks" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        {BOOT_MODULES.map((module,index)=><g key={module.name} className={currentModule>=index||completedModules.includes(index)?"crack-hit":""} style={{"--crack-delay":index*.18+"s"}} transform={`translate(${index%2?760:240} ${220+index*100})`}>
+          <path pathLength="1" d="M0 0 L-35 -22 -65 -18 -110 -65 -175 -82 M0 0 L30 -45 24 -80 80 -130 M0 0 L48 18 85 8 145 42 205 30 M0 0 L-18 40 -65 75 -58 120 M0 0 L20 28 60 55 105 110 M-65 -18 L-100 12 -145 5 M48 18 L70 48 85 80"/>
+        </g>)}
+      </svg>
       <section className="boot-panel">
         <div className="welcome-banner">WELCOME TO</div>
         <header className="boot-header">
@@ -132,13 +138,13 @@ export default function BootScreen({ onEnter, onStart }) {
           <>
             <section className="boot-modules">
               {BOOT_MODULES.map((module, index) => (
-                <BootModule
+                <div className={`boot-flight ${currentModule>=index||completedModules.includes(index)?"landed":""}`} key={module.name} style={{"--flight-index":index,"--flight-x":index%2?"65vw":"-65vw"}}><BootModule
                   key={module.name}
                   module={module}
                   progress={moduleProgress[index]}
                   completed={completedModules.includes(index)}
                   active={currentModule === index}
-                />
+                /></div>
               ))}
             </section>
 
