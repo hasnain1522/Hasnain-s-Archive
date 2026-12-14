@@ -7,7 +7,8 @@ function ProjectRecord({ item, index, onSelect }) {
 }
 
 export default function Projects({ onBack }) {
-  const [selected, setSelected] = useState(null);
+  const [selected, updateSelected] = useState(()=>{try{return [...PROJECTS,...HACKATHONS].find(item=>String(item.id)===sessionStorage.getItem("archive-project"))?.id??null;}catch{return null;}});
+  const setSelected=(id)=>{try{if(id!==null)sessionStorage.setItem("archive-project",String(id));else sessionStorage.removeItem("archive-project");}catch{} updateSelected(id);};
   const [booted, setBooted] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); const timer = window.setTimeout(() => setBooted(true), 180); return () => window.clearTimeout(timer); }, []);
   useEffect(() => {
