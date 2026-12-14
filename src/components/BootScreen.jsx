@@ -4,6 +4,7 @@ import { audioEngine } from "../audio/AudioEngine";
 import { BOOT_MODULES, BOOT_TIMING } from "../data/bootData";
 import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 
+const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{" "}</span>);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function BootScreen({ onEnter, onStart }) {
@@ -106,10 +107,10 @@ export default function BootScreen({ onEnter, onStart }) {
         </g>)}
       </svg>
       <section className="boot-panel">
-        <div className="welcome-banner">WELCOME TO</div>
+        <div className="welcome-banner">{words("WELCOME TO")}</div>
         <header className="boot-header">
           <div className="boot-title">{SYSTEM_IDENTITY.name}</div>
-          {started && <div className="boot-subtitle">SYSTEM INITIALIZATION</div>}
+          {started && <div className="boot-subtitle">{words("SYSTEM INITIALIZATION")}</div>}
         </header>
 
         {!started ? (
@@ -120,7 +121,7 @@ export default function BootScreen({ onEnter, onStart }) {
             </div>
 
             <p className="start-description">
-              Initialize to explore the archive.
+              {words("Initialize to explore the archive.")}
             </p>
 
             <button
@@ -128,11 +129,11 @@ export default function BootScreen({ onEnter, onStart }) {
               className="start-button"
               onClick={startSystem}
             >
-              <span>START SYSTEM</span>
+              <span>{words("START SYSTEM")}</span>
               <span className="start-button-arrow">→</span>
             </button>
 
-            <div className="start-hint">TAP / CLICK TO INITIALIZE</div>
+            <div className="start-hint">{words("TAP / CLICK TO INITIALIZE")}</div>
           </section>
         ) : (
           <>
@@ -153,7 +154,7 @@ export default function BootScreen({ onEnter, onStart }) {
             >
               <div className="system-status">
                 <span className="status-dot" />
-                SYSTEM READY
+                {words("SYSTEM READY")}
               </div>
 
               {showIdentity && (
@@ -166,7 +167,7 @@ export default function BootScreen({ onEnter, onStart }) {
                     className="enter-button"
                     onClick={()=>{if(exiting)return;setExiting(true);onEnter();}}
                   >
-                    <span>ENTER ARCHIVE</span>
+                    <span>{words("ENTER ARCHIVE")}</span>
                     <span className="start-button-arrow">→</span>
                   </button>
                 </div>
