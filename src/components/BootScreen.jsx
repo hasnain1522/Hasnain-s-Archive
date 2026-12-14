@@ -10,6 +10,8 @@ export default function BootScreen({ onEnter, onStart }) {
   const cancelledRef = useRef(false);
   const startedRef = useRef(false);
 
+  const [exiting,setExiting]=useState(false);
+  const [startExiting,setStartExiting]=useState(false);
   const [started, setStarted] = useState(false);
   const [moduleProgress, setModuleProgress] = useState(BOOT_MODULES.map(() => 0));
   const [completedModules, setCompletedModules] = useState([]);
@@ -31,7 +33,7 @@ export default function BootScreen({ onEnter, onStart }) {
     startedRef.current = true;
     onStart?.();
     audioEngine.unlock();
-    setStarted(true);
+    setStartExiting(true);
 
     const boot = async () => {
       await audioEngine.playAndWait("/sounds/voice/archive-welcome.mp3");
@@ -92,11 +94,11 @@ export default function BootScreen({ onEnter, onStart }) {
       setShowIdentity(true);
     };
 
-    boot();
+    setTimeout(()=>{setStarted(true);boot();},450);
   };
 
   return (
-    <main className="boot-screen">
+    <main className={`boot-screen ${exiting?"boot-exiting":""}`}>
       <section className="boot-panel">
         <div className="welcome-banner">WELCOME TO</div>
         <header className="boot-header">
@@ -105,7 +107,7 @@ export default function BootScreen({ onEnter, onStart }) {
         </header>
 
         {!started ? (
-          <section className="system-start">
+          <section className={`system-start ${startExiting?"start-exiting":""}`}>
             <div className="start-scan">
               <span className="start-scan-line" />
               <span className="start-core" />
@@ -156,7 +158,7 @@ export default function BootScreen({ onEnter, onStart }) {
                     <button
                     type="button"
                     className="enter-button"
-                    onClick={onEnter}
+                    onClick={()=>{if(exiting)return;setExiting(true);onEnter();}}
                   >
                     <span>ENTER ARCHIVE</span>
                     <span className="start-button-arrow">→</span>
