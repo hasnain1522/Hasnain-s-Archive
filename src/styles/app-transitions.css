@@ -64,6 +64,8 @@ html,body,#root{overflow-x:clip}
 .archive-arriving .command-module:nth-child(6) { animation-delay:calc(13.9552s * var(--archive-scale, 1)); }
 .archive-arriving .system-brand, .archive-arriving .system-context-right, .archive-arriving .hero-copy h1, .archive-arriving .command-hero-photo-wrap, .archive-arriving .hero-role, .archive-arriving .hero-description, .archive-arriving .section-heading, .archive-arriving .command-module { animation-duration:calc(5.9808s * var(--archive-scale, 1)); }
 .archive-arriving .system-brand,.archive-arriving .system-context-right{animation-duration:calc(5.9808s * var(--archive-scale,1) * var(--pre-name-pace,1))}
+/* Promote only the temporary reveal elements; leave idle pages unpromoted. */
+.archive-arriving .system-brand,.archive-arriving .system-context-right,.archive-arriving .command-hero-photo-wrap,.archive-arriving .hero-role,.archive-arriving .hero-description,.archive-arriving .section-heading,.archive-arriving .command-module{will-change:transform,opacity,filter}
 @keyframes archiveReveal { 0%{opacity:0;transform:translate3d(0,18px,0);filter:grayscale(1)} 35%{opacity:1;filter:grayscale(1)} 100%{opacity:1;transform:none;filter:grayscale(0)} }
 
 .archive-resume{position:fixed;inset:0;z-index:9999;width:100%;height:100%;border:0;background:#050608;color:#d9c28b;font:inherit;letter-spacing:.16em;cursor:pointer;padding:24px}

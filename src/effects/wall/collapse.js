@@ -20,7 +20,12 @@ export function collapseWall(wall){
  for(let row=0;row<rows;row++){
   for(let col=0,x=row%2?-bw/2:0;x<width;col++,x+=bw){
    const cx=x+bw/2,cy=row*bh+bh/2;
-   const distance=list=>Math.min(...list.map(pt=>Math.hypot(cx-pt.x,cy-pt.y)));
+   // Compare squared distances first: one square root per list, no temporary arrays.
+   const distance=list=>{
+    let nearest=Infinity;
+    for(const pt of list){const dx=cx-pt.x,dy=cy-pt.y;const squared=dx*dx+dy*dy;if(squared<nearest)nearest=squared;}
+    return Math.sqrt(nearest);
+   };
    const score=.82*distance(points)+.18*distance(origins);
    bricks.push({x,y:row*bh,row,col,score});
   }

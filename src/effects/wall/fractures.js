@@ -45,6 +45,7 @@ export function fracture(seed){
 // Extend existing stone fractures, keeping their original paths visible.
 export function spreadFractures(surface,wall){
  const bounds=wall.getBoundingClientRect(), points=[], origins=[];
+ const extensions=[];
  for(const hit of surface.querySelectorAll(".stone-impact")){
   const box=hit.getBoundingClientRect();
   origins.push({x:box.left+box.width/2-bounds.left,y:box.top+box.height/2-bounds.top});
@@ -76,10 +77,12 @@ export function spreadFractures(surface,wall){
     extension.setAttribute("stroke-width",edge?"2.7":"1.9");
     if(edge){extension.setAttribute("transform","translate(.45 1.1)");extension.setAttribute("opacity",".48");}
     extension.style.animationDelay=(i*.025)+"s";
-    svg.append(extension);
+    extensions.push({svg,extension});
    }
   });
  }
+ // Batch SVG writes after all geometry reads to avoid repeated layout flushes.
+ for(const {svg,extension} of extensions)svg.append(extension);
  if(!origins.length)origins.push({x:bounds.width/2,y:bounds.height/2});
  return {points:points.length?points:origins,origins};
 }

@@ -1,16 +1,30 @@
 import MetallicName from "./MetallicName";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 import { COMMAND_MODULES } from "../data/commandModules";
 
 export default function CommandCenterHome({ onOpen }) {
-  const [photoFocus, setPhotoFocus] = useState({ x: 50, y: 50 });
+  const photo = useRef(null);
+  const frame = useRef(0);
+  const pointer = useRef(null);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const handlePhotoMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    setPhotoFocus({
-      x: ((event.clientX - rect.left) / rect.width) * 100,
-      y: ((event.clientY - rect.top) / rect.height) * 100,
+    pointer.current = { x: event.clientX, y: event.clientY, target: event.currentTarget };
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      if (!photo.current || !pointer.current) return;
+      const { x, y, target } = pointer.current;
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      photo.current.style.objectPosition = `${((x - rect.left) / rect.width) * 100}% ${((y - rect.top) / rect.height) * 100}%`;
     });
+  };
+  const resetPhotoFocus = () => {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    pointer.current = null;
+    if (photo.current) photo.current.style.objectPosition = "50% 50%";
   };
 
   return (
@@ -27,8 +41,8 @@ export default function CommandCenterHome({ onOpen }) {
             <MetallicName name={SYSTEM_IDENTITY.owner} cinematic/>
             <div className="command-hero-photo-wrap">
               <div className="arc-ring arc-ring-one" /><div className="arc-ring arc-ring-two" />
-              <div className="command-hero-photo" onMouseMove={handlePhotoMove} onMouseLeave={() => setPhotoFocus({ x: 50, y: 50 })}>
-                <img src="/profile.jpeg" alt="Mohammed Hasnain" style={{ objectPosition: `${photoFocus.x}% ${photoFocus.y}%` }} />
+              <div className="command-hero-photo" onMouseMove={handlePhotoMove} onMouseLeave={resetPhotoFocus}>
+                <img ref={photo} src="/profile.jpeg" alt="Mohammed Hasnain" decoding="async" />
               </div>
               <span className="photo-tag">IDENTITY LOCKED</span>
             </div>
