@@ -136,7 +136,7 @@ Module components 03–06 share `system-module.css`. Keep their dedicated styles
 - Boot modules land using the `bootLand` animation. The wall listens for its animationend event on elements marked `data-impact`; changing either name or attribute breaks the impact hookup.
 - At each impact, masonry stays intact; localized cracks, dust and tiny chips appear. Full bricks only fall during the exit.
 - SYSTEM READY and ENTER ARCHIVE use the same depth entrance, and must not overlap at small sizes.
-- ENTER ARCHIVE extends existing crack paths, then releases individual bricks according to their distance from damage. The application waits 2700 ms before mounting the Command Center. Coordinate this delay with the wall CSS and collapse JS if editing the exit.
+- ENTER ARCHIVE extends existing crack paths, then releases individual bricks according to their distance from damage. The application waits 2400 ms before mounting the Command Center. Coordinate this delay with the wall CSS and collapse JS if editing the exit.
 - Intro.mp3 is preloaded and decoded; its source-specific loop points must be reviewed if that file is replaced. The main theme is separate, plays once, and its reveal duration leaves a two-second tail.
 - Refresh restores the current page/module/project using sessionStorage. Keep the existing keys: `archive-page`, `archive-module`, `archive-project`. Home refresh uses the gesture prompt for audio.
 - Preserve the shared metallic SVG name, light sweep, all six modules, and responsive layouts.
@@ -149,10 +149,10 @@ Module components 03–06 share `system-module.css`. Keep their dedicated styles
 | --- | --- | --- |
 | Module load | 1800 ms | `bootData.js` |
 | Module gap | 450 ms | `bootData.js` |
-| Wall exit window | 2700 ms | `App.jsx` |
-| First brick release | 0.663 s (0.78 × 0.85) | `collapse.js` |
-| Additional release stagger | 1.0625 s (1.25 × 0.85) | `collapse.js` |
-| Individual brick animation | 0.6545–0.782 s | `collapse.js` |
+| Wall exit window | 2400 ms | `App.jsx` |
+| First brick release | 0.585 s (0.78 × 0.75) | `collapse.js` |
+| Additional release stagger | 0.9375 s (1.25 × 0.75) | `collapse.js` |
+| Individual brick animation | 0.5775–0.69 s | `collapse.js` |
 | Default reveal reference duration | 19936 ms | `App.jsx` |
 | Main theme tail target | 2 s | `App.jsx` |
 
@@ -160,7 +160,7 @@ Wall damage is generated procedurally as SVG geometry. During initialization the
 
 CSS keyframes provide the visual movement. Keep DOM measurement and brick construction bounded to impact/exit events rather than introducing continuous layout reads.
 
-The ENTER ARCHIVE path applies a 0.85 wall exit timing multiplier and a 0.6 pre-name reveal multiplier. The latter affects the background, header and name start delay only; the signature motion and subsequent reveal keyframes retain their original durations relative to the soundtrack scale. Refresh keeps the original pre-name pacing.
+The ENTER ARCHIVE path applies a 0.75 wall exit timing multiplier and a 0.45 pre-name reveal multiplier. The latter affects the background, header and name start delay only; the signature motion and subsequent reveal keyframes retain their original durations relative to the soundtrack scale. Refresh keeps the original pre-name pacing.
 
 ### Audio streams
 

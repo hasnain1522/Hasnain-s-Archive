@@ -10,7 +10,7 @@ import styles from "./styles/app-transitions.css?raw";
 
 const DEFAULT_REVEAL_MS = 19936;
 // Accelerate only the transition triggered by ENTER ARCHIVE.
-const WALL_EXIT_MS = 2700;
+const WALL_EXIT_MS = 2400;
 const THEME_TAIL_SECONDS = 2;
 const THEME_PATH = "/sounds/voice/main_theme.mp3";
 
@@ -101,7 +101,7 @@ export default function App() {
         <>
           <div
             inert={awaiting ? true : undefined}
-            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS, "--pre-name-pace": fromBoot ? 0.6 : 1 }}
+            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS, "--pre-name-pace": fromBoot ? 0.45 : 1 }}
             className={arriving ? "archive-arriving" : undefined}
           >
             <CommandCenter />

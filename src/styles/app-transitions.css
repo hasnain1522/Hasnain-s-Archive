@@ -39,16 +39,16 @@ html,body,#root{overflow-x:clip}
 @keyframes bootLeave{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}65%{opacity:1;transform:translate3d(0,0,0) scale(1.23)}100%{opacity:0;transform:translate3d(0,0,0) scale(1.85)}}
 .boot-launching .boot-word,.boot-exiting .boot-word{animation:wordLeave .45s ease-in both;animation-delay:calc(var(--word-index)*.07s)}
 @keyframes wordLeave{0%{opacity:1}100%{opacity:0}}
-.boot-exiting .boot-flight,.boot-exiting .boot-subtitle,.boot-exiting .system-status,.boot-exiting .boot-identity,.boot-exiting .system-version,.boot-exiting .boot-title{animation:bootLeave .595s ease-in both}
-.boot-exiting .boot-flight{animation-delay:calc(var(--flight-index)*.153s)}
-.boot-exiting .system-status{animation-delay:.4675s}
-.boot-exiting .boot-identity{animation-delay:.6375s}
-.boot-exiting .system-version{animation-delay:.765s}
-.boot-exiting .boot-title{animation-delay:.85s}
-.boot-exiting .boot-word{animation-duration:.3825s}
-.boot-exiting .boot-flight .boot-word{animation-delay:calc(var(--flight-index)*.153s + var(--word-index)*.0595s)}
-.boot-exiting .system-status .boot-word{animation-delay:calc(.4675s + var(--word-index)*.0595s)}
-.boot-exiting .boot-identity .boot-word{animation-delay:calc(.6375s + var(--word-index)*.0595s)}
+.boot-exiting .boot-flight,.boot-exiting .boot-subtitle,.boot-exiting .system-status,.boot-exiting .boot-identity,.boot-exiting .system-version,.boot-exiting .boot-title{animation:bootLeave .525s ease-in both}
+.boot-exiting .boot-flight{animation-delay:calc(var(--flight-index)*.135s)}
+.boot-exiting .system-status{animation-delay:.4125s}
+.boot-exiting .boot-identity{animation-delay:.5625s}
+.boot-exiting .system-version{animation-delay:.675s}
+.boot-exiting .boot-title{animation-delay:.75s}
+.boot-exiting .boot-word{animation-duration:.3375s}
+.boot-exiting .boot-flight .boot-word{animation-delay:calc(var(--flight-index)*.135s + var(--word-index)*.0525s)}
+.boot-exiting .system-status .boot-word{animation-delay:calc(.4125s + var(--word-index)*.0525s)}
+.boot-exiting .boot-identity .boot-word{animation-delay:calc(.5625s + var(--word-index)*.0525s)}
 .archive-arriving .system-brand,.archive-arriving .system-context-right,.archive-arriving .command-hero-photo-wrap,.archive-arriving .hero-role,.archive-arriving .hero-description,.archive-arriving .section-heading,.archive-arriving .command-module{animation:archiveReveal 1.8s cubic-bezier(.2,.7,.2,1) both}
 .archive-arriving .system-context-right { animation-delay:calc(0.6645s * var(--archive-scale, 1) * var(--pre-name-pace,1)); }
 .archive-arriving .hero-copy h1 { animation-delay:calc(1.6613s * var(--archive-scale, 1)); }
