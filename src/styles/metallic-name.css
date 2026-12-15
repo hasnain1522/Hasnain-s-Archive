@@ -13,3 +13,18 @@
 /* Polished metal treatment from the archive showcase reference. */
 .signature-bevel-glow{filter:drop-shadow(0 0 1.8px #ffd78b9c) drop-shadow(0 2px 4px #d7a6504d)}
 .signature-art{font-weight:600}
+
+/* Cinematic home only: the gold halo is a separate, static painted layer.
+   Reveal its opacity at the end; keep the same full-strength resting state. */
+.metallic-cinematic .signature-final-glow{
+  opacity:1;
+  filter:drop-shadow(0 0 2px #fff0ab) drop-shadow(0 0 5px #ffb335d9) drop-shadow(0 0 12px #ee920d80);
+  pointer-events:none;
+}
+.archive-arriving .metallic-cinematic .signature-final-glow{
+  animation:signatureGlowLock var(--showcase-lock-duration,1.2s) ease-out var(--showcase-lock-delay,0s) both;
+}
+@keyframes signatureGlowLock{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .archive-arriving .metallic-cinematic .signature-final-glow{animation:none!important;opacity:1}
+}

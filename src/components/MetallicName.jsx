@@ -13,6 +13,7 @@ export default function MetallicName({name,cinematic=false}){
  </defs>
  {words.map((word,i)=><g key={i} className="signature-word" style={{"--word":i}}>
  {[7,5,3].map(d=><text key={d} x={15+d} y={105+i*108+d} textLength={i===0?610:460} lengthAdjust="spacingAndGlyphs" fill="#55351a" stroke="#8d5d2d" strokeWidth="1.5">{word}</text>)}
+ {cinematic&&<text className="signature-final-glow" x="15" y={105+i*108} textLength={i===0?610:460} lengthAdjust="spacingAndGlyphs" fill="none" stroke="#ffc75c" strokeWidth="5" strokeLinejoin="round" aria-hidden="true">{word}</text>}
  <text className="signature-bevel-glow" x="15" y={105+i*108} textLength={i===0?610:460} lengthAdjust="spacingAndGlyphs" fill={"url(#"+id+"face)"} stroke={"url(#"+id+"rim)"} strokeWidth="3.3" strokeLinejoin="round" paintOrder="stroke fill">{word}</text>
  </g>)}
  <g clipPath={"url(#"+id+"clip)"}><rect className="signature-reflection" x="-200" y="0" width="180" height="245" fill={"url(#"+id+"light)"}/></g>

@@ -56,3 +56,55 @@
 @keyframes showcaseLight{0%{opacity:0;filter:grayscale(1)}45%{opacity:.65;filter:grayscale(1)}100%{opacity:1;filter:none}}
 @media(max-width:600px){.command-hero{padding:30px 14px 28px}.command-hero-content::before{top:-30px}.command-hero-content::after{bottom:-28px}.command-hero .command-hero-photo-wrap{max-width:100%}.command-hero .arc-ring-two{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.archive-arriving .command-hero::before,.archive-arriving .command-hero::after,.archive-arriving .command-hero-content::before,.archive-arriving .command-hero-content::after{animation:none}}
+
+/* Final illumination: match the glowing preview's gold/cyan palette.
+   The final keyframes and the unanimated styles intentionally agree.
+   No repeating glow animation, and no change to soundtrack or reveal timing. */
+.command-center{
+  --showcase-lock-duration:calc(1.2s * var(--archive-scale,1));
+  --showcase-lock-delay:calc(18.736s * var(--archive-scale,1));
+}
+.command-hero::before{
+  background:linear-gradient(90deg,#248ba6aa 0%,#55dfff80 12%,#a8f8ff 50%,#55dfff80 88%,#248ba6aa 100%);
+  filter:brightness(1.45);
+}
+.command-hero::after{
+  background:radial-gradient(ellipse at 50% 0%,#07516a77,transparent 30%),radial-gradient(ellipse at 50% 100%,#07516a66,transparent 28%),#030c13f5;
+}
+.command-hero-content::before,.command-hero-content::after{
+  opacity:1;
+  background:linear-gradient(90deg,transparent,#55dfff 28%,#e4ffff 50%,#55dfff 72%,transparent);
+  box-shadow:0 0 5px #bbfaff,0 0 13px #00d9ff,0 0 30px #00bfffaa,0 0 48px #009aff55;
+}
+.command-hero .command-hero-photo{
+  border-color:#aef8ff;
+  box-shadow:0 0 4px #b8faff,0 0 15px #00dcffbd,0 0 34px #00bfff77,0 0 55px #008fff38;
+}
+.command-hero .arc-ring-one{border-color:#54dfff85}
+.command-hero .arc-ring-two{border-color:#38cfff70}
+.archive-arriving .command-hero::before{
+  animation:showcaseLight calc(3.5s * var(--archive-scale,1) * var(--pre-name-pace,1)) ease-out calc(.7s * var(--archive-scale,1) * var(--pre-name-pace,1)) both,
+            showcaseFrameLock var(--showcase-lock-duration) ease-out var(--showcase-lock-delay) forwards;
+}
+.archive-arriving .command-hero-content::before,.archive-arriving .command-hero-content::after{
+  animation:showcaseLight calc(3.5s * var(--archive-scale,1) * var(--pre-name-pace,1)) ease-out calc(.7s * var(--archive-scale,1) * var(--pre-name-pace,1)) both,
+            showcaseLineLock var(--showcase-lock-duration) ease-out var(--showcase-lock-delay) both;
+}
+.archive-arriving .command-hero .command-hero-photo{
+  animation:showcasePortraitLock var(--showcase-lock-duration) ease-out var(--showcase-lock-delay) both;
+}
+@keyframes showcaseFrameLock{from{filter:brightness(1)}to{filter:brightness(1.45)}}
+@keyframes showcaseLineLock{
+  from{box-shadow:0 0 15px #24caff99}
+  to{box-shadow:0 0 5px #bbfaff,0 0 13px #00d9ff,0 0 30px #00bfffaa,0 0 48px #009aff55}
+}
+@keyframes showcasePortraitLock{
+  from{border-color:#83eaff;box-shadow:0 0 17px #20cfff44,0 0 44px #15baff22}
+  to{border-color:#aef8ff;box-shadow:0 0 4px #b8faff,0 0 15px #00dcffbd,0 0 34px #00bfff77,0 0 55px #008fff38}
+}
+@media(prefers-reduced-motion:reduce){
+  .archive-arriving .command-hero::before,
+  .archive-arriving .command-hero-content::before,
+  .archive-arriving .command-hero-content::after,
+  .archive-arriving .command-hero .command-hero-photo{animation:none!important}
+}
