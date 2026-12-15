@@ -16,14 +16,20 @@
 @keyframes dustPuff{0%{opacity:.85;transform:scale(.25)}35%{opacity:.65}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(1.65)}}
 @keyframes chipFall{0%{transform:none;opacity:1}18%{transform:translate3d(calc(var(--dx)*.45),-7px,0) rotate(20deg)}78%{opacity:1}100%{transform:translate3d(var(--dx),var(--fall),0) rotate(var(--spin));opacity:0}}
 @keyframes burstLife{from{opacity:1}to{opacity:1}}
-.wall-collapse .wall-surface{animation:wallDrop 1.15s 1.55s cubic-bezier(.42,.03,.83,.7) both}
-@keyframes wallDrop{0%{transform:none;opacity:1}100%{transform:translate3d(0,115%,0) rotateX(12deg);opacity:0}}
 .wall-collapse .wall-torch,.wall-collapse .wall-vignette{opacity:0;transition:opacity .6s 1.6s}
 @media(max-width:600px){.masonry{background-size:154px 58px}}
 @media(prefers-reduced-motion:reduce){.wall-torch,.wall-surface,.stone-fracture,.stone-burst,.stone-burst *{animation:none!important}.wall-collapse{display:none}}
 
-/* Keep all existing boot impacts and wall lighting untouched. */
-.wall-collapse.canvas-collapse-active .wall-surface{animation:none;transform:none;opacity:1}
-.canvas-collapse-active .masonry{visibility:hidden}
-.wall-collapse-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.canvas-collapse-active .stone-impact{opacity:0;transition:opacity .32s ease-out}
+/* Exit only: no animation on the parent wall. Every brick has its own release time. */
+.wall-collapse .wall-surface{animation:none;transform:none;opacity:1}
+.brick-collapse-active .masonry{visibility:hidden}
+.wall-brick-collapse{position:absolute;inset:0;perspective:850px;pointer-events:none}
+.exit-brick{position:absolute;background-image:var(--brick-texture);background-size:var(--brick-tile-size);background-repeat:repeat;transform-origin:center;animation:exitBrickDrop var(--duration) var(--release) cubic-bezier(.42,0,.85,.66) both}
+@keyframes exitBrickDrop{
+ 0%{transform:translate3d(0,0,0);opacity:1}
+ 17%{transform:translate3d(calc(var(--drift)*.18),-3px,40px) rotateX(-15deg) rotateZ(calc(var(--turn)*.13));opacity:1}
+ 75%{opacity:1}
+ 100%{transform:translate3d(var(--drift),var(--fall),110px) rotateX(75deg) rotateZ(var(--turn));opacity:0}
+}
+.brick-collapse-active .stone-impact{opacity:0;transition:opacity .32s .75s ease-out}
+@media(prefers-reduced-motion:reduce){.wall-brick-collapse{display:none}}
