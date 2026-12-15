@@ -32,11 +32,11 @@ export function collapseWall(wall){
   brick.style.cssText=[
    "left:"+b.x+"px","top:"+b.y+"px","width:"+bw+"px","height:"+bh+"px",
    "background-position:"+(-b.x)+"px "+(-b.y)+"px",
-   "--release:"+(0.65+index/Math.max(1,bricks.length-1)*0.98)+"s",
+   "--release:"+(0.78+index/Math.max(1,bricks.length-1)*1.25)+"s",
    "--fall:"+(height-b.y+bh+100)+"px",
    "--drift:"+((hash-.5)*72)+"px",
    "--turn:"+((hash-.5)*100)+"deg",
-   "--duration:"+(.63+hash*.12)+"s"
+   "--duration:"+(.77+hash*.15)+"s"
   ].join(";");
   fragment.append(brick);
  });

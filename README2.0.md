@@ -136,7 +136,7 @@ Module components 03–06 share `system-module.css`. Keep their dedicated styles
 - Boot modules land using the `bootLand` animation. The wall listens for its animationend event on elements marked `data-impact`; changing either name or attribute breaks the impact hookup.
 - At each impact, masonry stays intact; localized cracks, dust and tiny chips appear. Full bricks only fall during the exit.
 - SYSTEM READY and ENTER ARCHIVE use the same depth entrance, and must not overlap at small sizes.
-- ENTER ARCHIVE extends existing crack paths, then releases individual bricks according to their distance from damage. The application waits 2550 ms before mounting the Command Center. Coordinate this delay with the wall CSS and collapse JS if editing the exit.
+- ENTER ARCHIVE extends existing crack paths, then releases individual bricks according to their distance from damage. The application waits 3150 ms before mounting the Command Center. Coordinate this delay with the wall CSS and collapse JS if editing the exit.
 - Intro.mp3 is preloaded and decoded; its source-specific loop points must be reviewed if that file is replaced. The main theme is separate, plays once, and its reveal duration leaves a two-second tail.
 - Refresh restores the current page/module/project using sessionStorage. Keep the existing keys: `archive-page`, `archive-module`, `archive-project`. Home refresh uses the gesture prompt for audio.
 - Preserve the shared metallic SVG name, light sweep, all six modules, and responsive layouts.
@@ -149,10 +149,10 @@ Module components 03–06 share `system-module.css`. Keep their dedicated styles
 | --- | --- | --- |
 | Module load | 1800 ms | `bootData.js` |
 | Module gap | 450 ms | `bootData.js` |
-| Wall exit window | 2550 ms | `App.jsx` |
-| First brick release | 0.65 s | `collapse.js` |
-| Additional release stagger | 0.98 s across all bricks | `collapse.js` |
-| Individual brick animation | 0.63–0.75 s | `collapse.js` |
+| Wall exit window | 3150 ms | `App.jsx` |
+| First brick release | 0.78 s | `collapse.js` |
+| Additional release stagger | 1.25 s across all bricks | `collapse.js` |
+| Individual brick animation | 0.77–0.92 s | `collapse.js` |
 | Default reveal reference duration | 19936 ms | `App.jsx` |
 | Main theme tail target | 2 s | `App.jsx` |
 

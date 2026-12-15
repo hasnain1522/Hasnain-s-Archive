@@ -9,7 +9,7 @@ import { useBootMusic } from "./audio/useBootMusic";
 import styles from "./styles/app-transitions.css?raw";
 
 const DEFAULT_REVEAL_MS = 19936;
-const WALL_EXIT_MS = 2550;
+const WALL_EXIT_MS = 3150;
 const THEME_TAIL_SECONDS = 2;
 const THEME_PATH = "/sounds/voice/main_theme.mp3";
 
