@@ -1,65 +1,73 @@
 # Hasnain's Archive
 
-> **Mohammed Hasnain — CSE AI/ML Student**
+> **Mohammed Hasnain — CSE AI/ML Student**  
+> PERSONAL DIGITAL ARCHIVE
 
-A personal digital archive documenting projects, experiments, technical growth and future ideas through an interactive, Jarvis-inspired command-center experience.
+[Live Archive](https://hasnainos.onrender.com) · [Developer Guide](README2.0.md)
 
-## What is Hasnain's Archive?
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
+![Archive checks](https://github.com/hasnain1522/Hasnain-s-Archive/actions/workflows/archive-checks.yml/badge.svg)
 
-Hasnain's Archive is more than a conventional portfolio. It is a growing record of work, learning, experiments and ambitions.
+## About the Archive
 
-The experience follows:
+Hasnain's Archive is my interactive personal portfolio, built as a cinematic digital archive rather than a conventional collection of static pages. It brings together my identity, technical projects, learning journey, experiments and future ambitions in a single command-center interface.
 
-**Boot → Command Center → Identity Core / Projects / Tech Core / Experience / AI Lab / Future Builds**
+Inspired by futuristic cinematic HUDs and JARVIS-style interfaces, the experience combines responsive web engineering, procedural visual effects, metallic typography and synchronized audio. The archive is intended to evolve alongside my journey as a CSE AI/ML student.
 
-## Why I Built It
+## The experience
 
-I wanted one place to bring together the things I build, the technologies I explore, the experiences that shape me and the ideas I want to pursue. The archive is designed to evolve as that journey continues.
+1. **Opening sequence** — a dark masonry wall is revealed by moving light while interface elements transition from monochrome to colour.
+2. **System initialization** — START SYSTEM activates the boot soundtrack, voice announcements and sequential loading of Identity Core, Experience Matrix and Knowledge Engine.
+3. **Interactive wall effects** — arriving interface elements generate localized stone fractures, dust and tiny falling fragments without removing whole bricks.
+4. **Archive entry** — ENTER ARCHIVE extends existing cracks before releasing individual bricks outward from the damaged locations.
+5. **Command Center** — a staggered cinematic reveal introduces my metallic signature, portrait and six navigable archive modules.
 
-## Featured Project: RFPulse
+The visual effects are implemented with SVG, CSS and JavaScript rather than a full 3D physics engine or a prerecorded intro video.
 
-**RFPulse** is an AI-powered RFP intelligence project built for **Devnovate × Hack With India — Hack With Hyderabad 3.0**, the 2026 offline hackathon hosted at **Microsoft Office, Hyderabad**.
+## Explore the archive
 
-The project explores a memory-driven proposal workflow:
+| Module | Purpose |
+| --- | --- |
+| 01 · Identity | Personal profile, education, interests and development timeline |
+| 02 · Projects | Project records, experiments, hackathon participation and technical details |
+| 03 · Tech Core | Technologies and tools I am learning and using |
+| 04 · Experience | Education, activities, practical exposure and technical experience |
+| 05 · AI Lab | AI/ML, automation and experimental systems |
+| 06 · Future Builds | Planned projects, ideas and future product directions |
+
+The archive includes a shared metallic name treatment, responsive layouts, a looping boot soundtrack with crossfade, separate voice announcements, and a Command Center theme. Session-based navigation restores the selected module or project when the page is refreshed.
+
+## Featured project — RFPulse
+
+RFPulse explores an AI-powered, memory-driven request-for-proposal workflow:
 
 **Read RFP → Recall Experience → Recommend → Draft → Record Outcome → Learn**
 
-Instead of treating every proposal as a blank page, RFPulse connects new RFP requirements with relevant historical proposal outcomes, identifies gaps, recommends approaches and uses those lessons to improve future proposals.
+The project connects proposal requirements with relevant historical outcomes, identifies gaps and explores ways to improve future proposals. It was developed for the selection round of Devnovate × Hack With Hyderabad 3.0, associated with the Microsoft Hyderabad offline hackathon.
 
-**Hackathon:** Devnovate Hack With Hyderabad 3.0  
-**Venue:** Microsoft Office, Hyderabad  
-**Format:** Offline 8-hour hackathon  
-**Stack:** React / Vite, FastAPI, Groq, Hindsight, SQLite  
-**Repository:** https://github.com/hasnain1522/RFPulse
+**Stack:** React, Vite, FastAPI, Groq, Hindsight and SQLite.
 
-## Core Modules
-
-- **Boot System** — startup sequence and system initialization.
-- **Identity Core** — essential profile information.
-- **Command Center** — main navigation hub.
-- **Project Database** — projects, experiments and future products.
-- **Tech Core** — technologies and current learning areas.
-- **Experience Matrix** — education, technical activities and hackathons.
-- **AI Lab** — AI/ML, Agentic AI and project experiments such as RFPulse.
-- **Future Builds** — future product and startup concepts.
+[Explore RFPulse](https://github.com/hasnain1522/RFPulse)
 
 ## Technology
 
-- React
-- Vite
-- JavaScript
-- CSS
-- Component-based UI
-- Git & GitHub
-- Render
+| Layer | Implementation |
+| --- | --- |
+| Interface | React, JavaScript and Vite |
+| Styling | Modular CSS, responsive layouts and CSS animations |
+| Visual effects | SVG, procedural fractures and independently animated masonry elements |
+| Audio | Web Audio API and HTML audio playback |
+| Navigation | React state and sessionStorage |
+| Quality checks | Node.js assertions, Oxlint and GitHub Actions |
+| Hosting | Render static site |
 
-## Architecture
+This repository is a frontend application. Its portfolio content is maintained in source data files; it does not require its own backend, database or API credentials.
 
-The boot screen opens the Command Center, which provides six independently maintained modules. Content lives in `src/data/`, layouts in `src/components/`, and styles in `src/styles/`. Audio and wall effects have their own source modules.
+## Local development
 
-**For developers:** [Maintainer guide and editing map](README2.0.md).
-
-## Local Setup
+Use Node.js 22.12+ and npm.
 
 ```bash
 git clone https://github.com/hasnain1522/Hasnain-s-Archive.git
@@ -68,7 +76,7 @@ npm ci
 npm run dev
 ```
 
-Production build:
+Before publishing changes:
 
 ```bash
 npm run check
@@ -76,29 +84,21 @@ npm run lint
 npm run build
 ```
 
-## Voice & Interaction
+The production build is generated in `dist/`.
 
-The archive includes an optional voice-enabled welcome experience. Voice is an enhancement, not a requirement.
+## Repository organization
 
-## Current Status
+The implementation separates portfolio data, React components, styling, audio and wall effects so that individual features can be maintained without rewriting the entire experience.
 
-**IN DEVELOPMENT** — UI, responsive behavior, content architecture and runtime stability are being refined.
+See **[README2.0.md — Developer Guide](README2.0.md)** for the full directory map, architecture, editing instructions, animation and audio contracts, testing procedures and deployment guidance.
 
-## What I Learned
+## Project status
 
-React architecture, state-driven UI, responsive design, animation, deployment/debugging, separating content from presentation and personal-brand product design.
-
-## Future Direction
-
-- richer command interactions
-- stronger mobile accessibility
-- detailed project case studies
-- AI-assisted archive exploration
-- additional voice interactions
-- deeper project evidence and hackathon case studies
+**Actively evolving.** The archive is a continuing record of my technical development. Automated checks cover repository structure, essential assets, linting and production builds; visual and audio behaviour also requires browser testing.
 
 ## Author
 
-**Mohammed Hasnain** — CSE AI/ML Student
+**Mohammed Hasnain**  
+CSE AI/ML Student
 
-https://github.com/hasnain1522
+[GitHub profile](https://github.com/hasnain1522) · [Visit Hasnain's Archive](https://hasnainos.onrender.com)
