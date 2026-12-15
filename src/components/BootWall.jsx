@@ -45,66 +45,47 @@ function fracture(seed){
 }
 
 
-// The wall remains a single static texture until ENTER ARCHIVE.
-// Only the final collapse uses a small, capped-resolution canvas.
+// Build individual textured bricks only when leaving the boot screen.
+// Reuse the browser's already-loaded wall texture without parsing its SVG URL.
 function collapseWall(wall){
- const surface=wall.querySelector(".wall-surface"), masonry=wall.querySelector(".masonry");
- if(!surface||!masonry||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return ()=>{};
+ const surface=wall.querySelector(".wall-surface"),masonry=wall.querySelector(".masonry");
+ if(!surface||!masonry||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const style=getComputedStyle(masonry);
- const url=style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+ const width=wall.clientWidth,height=wall.clientHeight;
+ if(!width||!height)return;
  const [tileW,tileH]=style.backgroundSize.split(" ").map(parseFloat);
- if(!url||!tileW||!tileH)return ()=>{};
- const image=new Image();let frame=0,disposed=false,canvas;
- const startedAt=performance.now();
- image.onload=()=>{
-  if(disposed)return;
-  const width=wall.clientWidth,height=wall.clientHeight;
-  if(!width||!height)return;
-  const ratio=Math.min(devicePixelRatio||1,1.25,Math.sqrt(1800000/(width*height)));
-  canvas=document.createElement("canvas");canvas.className="wall-collapse-canvas";
-  canvas.width=Math.ceil(width*ratio);canvas.height=Math.ceil(height*ratio);
-  const ctx=canvas.getContext("2d",{alpha:true});
-  if(!ctx)return;
-  const atlas=document.createElement("canvas");atlas.width=192;atlas.height=72;
-  atlas.getContext("2d").drawImage(image,0,0,192,72);
-  const bw=tileW/2,bh=tileH/2,rows=Math.ceil(height/bh);
-  const bricks=[];
-  for(let row=0;row<rows;row++){
-   for(let col=0,x=row%2?-bw/2:0;x<width;col++,x+=bw){
-    const hash=((row*73+col*41)%101)/101;
-    bricks.push({x,y:row*bh,sx:row%2?48:(col%2)*96,sy:row%2?36:0,
-     delay:(1-row/Math.max(1,rows-1))*.28+hash*.24,
-     duration:.73+hash*.22,angle:(hash-.5)*.85,drift:(hash-.5)*44});
-   }
+ const bw=(tileW||192)/2,bh=(tileH||72)/2;
+ const rows=Math.ceil(height/bh);
+ const layer=document.createElement("div");layer.className="wall-brick-collapse";
+ layer.style.setProperty("--brick-texture",style.backgroundImage);
+ layer.style.setProperty("--brick-tile-size",style.backgroundSize);
+ const fragment=document.createDocumentFragment(),bricks=[];
+ // Bottom courses release first, with distinct delays within each course.
+ for(let row=rows-1;row>=0;row--){
+  const course=[];
+  for(let col=0,x=row%2?-bw/2:0;x<width;col++,x+=bw){
+   course.push({x,y:row*bh,row,col});
   }
-  const draw=(now)=>{
-   if(disposed)return;
-   const t=(now-startedAt-1350)/1000;
-   if(t<0){frame=requestAnimationFrame(draw);return;}
-   if(!canvas.isConnected){
-    surface.prepend(canvas);wall.classList.add("canvas-collapse-active");
-   }
-   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
-   let remaining=false;
-   for(const b of bricks){
-    const progress=(t-b.delay)/b.duration;
-    if(progress>=1)continue;
-    remaining=true;
-    if(progress<=0){ctx.drawImage(atlas,b.sx,b.sy,96,36,b.x,b.y,bw,bh);continue;}
-    const f=progress,gravity=f*f,fall=(height-b.y+bh+100)*gravity;
-    const pop=Math.sin(Math.min(1,f*2)*Math.PI)*.14;
-    ctx.save();ctx.translate(b.x+bw/2+b.drift*f,b.y+bh/2+fall);
-    ctx.rotate(b.angle*f);ctx.scale(1+pop,Math.max(.55,1+pop-.32*f));
-    ctx.globalAlpha=f>.87?(1-f)/.13:1;
-    ctx.fillStyle="#191816";ctx.fillRect(-bw/2+2,-bh/2+3,bw,bh);
-    ctx.drawImage(atlas,b.sx,b.sy,96,36,-bw/2,-bh/2,bw,bh);ctx.restore();
-   }
-   if(remaining)frame=requestAnimationFrame(draw);
-  };
-  frame=requestAnimationFrame(draw);
- };
- image.src=url;
- return ()=>{disposed=true;cancelAnimationFrame(frame);canvas?.remove();wall.classList.remove("canvas-collapse-active");};
+  if(row%2)course.reverse();
+  bricks.push(...course);
+ }
+ bricks.forEach((b,index)=>{
+  const brick=document.createElement("div");brick.className="exit-brick";
+  const hash=((b.row*73+b.col*41)%101)/101;
+  brick.style.cssText=[
+   "left:"+b.x+"px","top:"+b.y+"px","width:"+bw+"px","height:"+bh+"px",
+   "background-position:"+(-b.x)+"px "+(-b.y)+"px",
+   "--release:"+(0.75+index/Math.max(1,bricks.length-1)*1.3)+"s",
+   "--fall:"+(height-b.y+bh+100)+"px",
+   "--drift:"+((hash-.5)*72)+"px",
+   "--turn:"+((hash-.5)*100)+"deg",
+   "--duration:"+(.77+hash*.15)+"s"
+  ].join(";");
+  fragment.append(brick);
+ });
+ layer.append(fragment);surface.prepend(layer);
+ wall.classList.add("brick-collapse-active");
+ return ()=>{layer.remove();wall.classList.remove("brick-collapse-active");};
 }
 
 export default function BootWall({exiting}){
