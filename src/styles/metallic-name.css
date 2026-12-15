@@ -4,7 +4,7 @@
 .signature-reflection{animation:signatureSweep 2.5s 1s ease-in-out both}
 @keyframes signatureSweep{from{transform:translateX(0)}to{transform:translateX(870px)}}
 .archive-arriving .hero-copy h1.metallic-cinematic{animation:none!important;opacity:1;clip-path:none;filter:none}
-.archive-arriving .metallic-cinematic .signature-word{animation:signatureArrival calc(3.2s * var(--archive-scale,1)) cubic-bezier(.18,.7,.22,1) both;animation-delay:calc((1.6613s + var(--word)*.35s) * var(--archive-scale,1))}
+.archive-arriving .metallic-cinematic .signature-word{animation:signatureArrival calc(3.2s * var(--archive-scale,1)) cubic-bezier(.18,.7,.22,1) both;animation-delay:calc((1.6613s * var(--pre-name-pace,1) + var(--word)*.35s) * var(--archive-scale,1))}
 .archive-arriving .metallic-cinematic .signature-reflection{animation-delay:calc(5s * var(--archive-scale,1))}
 @keyframes signatureArrival{0%{opacity:0;transform:scale(1.22) translateY(15px);filter:grayscale(1)}35%{opacity:1;filter:grayscale(1)}100%{opacity:1;transform:none;filter:grayscale(0)}}
 @media(max-width:600px){.command-hero h1.metallic-name,.identity-hero h1.metallic-name{max-width:100%;width:100%}.command-hero{margin-top:6vh!important}.command-hero-photo-wrap{margin-top:12px!important}}

@@ -9,7 +9,8 @@ import { useBootMusic } from "./audio/useBootMusic";
 import styles from "./styles/app-transitions.css?raw";
 
 const DEFAULT_REVEAL_MS = 19936;
-const WALL_EXIT_MS = 3150;
+// Accelerate only the transition triggered by ENTER ARCHIVE.
+const WALL_EXIT_MS = 2700;
 const THEME_TAIL_SECONDS = 2;
 const THEME_PATH = "/sounds/voice/main_theme.mp3";
 
@@ -34,6 +35,7 @@ export default function App() {
   const pending = useRef(false);
   const [entered, setEntered] = useState(resume);
   const [arriving, setArriving] = useState(false);
+  const [fromBoot, setFromBoot] = useState(false);
   const [awaiting, setAwaiting] = useState(resumeHome);
   const [duration, setDuration] = useState(DEFAULT_REVEAL_MS);
   const { startMusic, stopMusic } = useBootMusic(entered);
@@ -70,6 +72,7 @@ export default function App() {
   }, [arriving, duration, entered]);
 
   const enterSystem = () => {
+    setFromBoot(true);
     stopMusic();
     playTheme();
     // Wait for fracture growth and the brick-by-brick collapse to finish.
@@ -98,7 +101,7 @@ export default function App() {
         <>
           <div
             inert={awaiting ? true : undefined}
-            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS }}
+            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS, "--pre-name-pace": fromBoot ? 0.6 : 1 }}
             className={arriving ? "archive-arriving" : undefined}
           >
             <CommandCenter />
