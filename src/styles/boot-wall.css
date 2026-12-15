@@ -31,5 +31,8 @@
  75%{opacity:1}
  100%{transform:translate3d(var(--drift),var(--fall),110px) rotateX(75deg) rotateZ(var(--turn));opacity:0}
 }
-.brick-collapse-active .stone-impact{opacity:0;transition:opacity .32s .75s ease-out}
+.fracture-extension{stroke-dasharray:1;stroke-dashoffset:1;animation:fractureSpread .64s cubic-bezier(.22,.68,.35,1) forwards}
+@keyframes fractureSpread{to{stroke-dashoffset:0}}
+/* The existing cracks stay visible during propagation, then disappear with the first broken bricks. */
+.brick-collapse-active .stone-impact{opacity:0;transition:opacity .45s .92s ease-out}
 @media(prefers-reduced-motion:reduce){.wall-brick-collapse{display:none}}
