@@ -21,3 +21,9 @@
 .wall-collapse .wall-torch,.wall-collapse .wall-vignette{opacity:0;transition:opacity .6s 1.6s}
 @media(max-width:600px){.masonry{background-size:154px 58px}}
 @media(prefers-reduced-motion:reduce){.wall-torch,.wall-surface,.stone-fracture,.stone-burst,.stone-burst *{animation:none!important}.wall-collapse{display:none}}
+
+/* Keep all existing boot impacts and wall lighting untouched. */
+.wall-collapse.canvas-collapse-active .wall-surface{animation:none;transform:none;opacity:1}
+.canvas-collapse-active .masonry{visibility:hidden}
+.wall-collapse-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.canvas-collapse-active .stone-impact{opacity:0;transition:opacity .32s ease-out}
