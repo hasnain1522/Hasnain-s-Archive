@@ -16,7 +16,7 @@
 @keyframes dustPuff{0%{opacity:.85;transform:scale(.25)}35%{opacity:.65}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(1.65)}}
 @keyframes chipFall{0%{transform:none;opacity:1}18%{transform:translate3d(calc(var(--dx)*.45),-7px,0) rotate(20deg)}78%{opacity:1}100%{transform:translate3d(var(--dx),var(--fall),0) rotate(var(--spin));opacity:0}}
 @keyframes burstLife{from{opacity:1}to{opacity:1}}
-.wall-collapse .wall-torch,.wall-collapse .wall-vignette{opacity:0;transition:opacity .6s 1.6s}
+.wall-collapse .wall-torch,.wall-collapse .wall-vignette{opacity:0;transition:opacity .45s 1.35s}
 @media(max-width:600px){.masonry{background-size:154px 58px}}
 @media(prefers-reduced-motion:reduce){.wall-torch,.wall-surface,.stone-fracture,.stone-burst,.stone-burst *{animation:none!important}.wall-collapse{display:none}}
 
@@ -31,8 +31,8 @@
  75%{opacity:1}
  100%{transform:translate3d(var(--drift),var(--fall),110px) rotateX(75deg) rotateZ(var(--turn));opacity:0}
 }
-.fracture-extension{stroke-dasharray:1;stroke-dashoffset:1;animation:fractureSpread .64s cubic-bezier(.22,.68,.35,1) forwards}
+.fracture-extension{stroke-dasharray:1;stroke-dashoffset:1;animation:fractureSpread .52s cubic-bezier(.22,.68,.35,1) forwards}
 @keyframes fractureSpread{to{stroke-dashoffset:0}}
 /* The existing cracks stay visible during propagation, then disappear with the first broken bricks. */
-.brick-collapse-active .stone-impact{opacity:0;transition:opacity .45s .92s ease-out}
+.brick-collapse-active .stone-impact{opacity:0;transition:opacity .36s .76s ease-out}
 @media(prefers-reduced-motion:reduce){.wall-brick-collapse{display:none}}
