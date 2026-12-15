@@ -1,19 +1,19 @@
 import BootWall from "./BootWall";
+import { bootWords as words } from "./bootWords";
 import { useEffect, useRef, useState } from "react";
 import BootModule from "./BootModule";
 import { audioEngine } from "../audio/AudioEngine";
 import { BOOT_MODULES, BOOT_TIMING } from "../data/bootData";
 import { SYSTEM_IDENTITY } from "../data/systemIdentity";
 
-const words=(value)=>String(value).split(" ").map((word,i)=><span key={i} className="boot-word" style={{"--word-index":i}}>{word}{i < String(value).split(" ").length-1?"\u00a0":""}</span>);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function BootScreen({ onEnter, onStart }) {
   const cancelledRef = useRef(false);
   const startedRef = useRef(false);
 
-  const [exiting,setExiting]=useState(false);
-  const [startExiting,setStartExiting]=useState(false);
+  const [exiting, setExiting]=useState(false);
+  const [startExiting, setStartExiting]=useState(false);
   const [started, setStarted] = useState(false);
   const [moduleProgress, setModuleProgress] = useState(BOOT_MODULES.map(() => 0));
   const [completedModules, setCompletedModules] = useState([]);
@@ -22,7 +22,7 @@ export default function BootScreen({ onEnter, onStart }) {
   const [showIdentity, setShowIdentity] = useState(false);
 
   useEffect(() => {
-    cancelledRef.current=false;
+    cancelledRef.current = false;
     return () => {
       cancelledRef.current = true;
       audioEngine.stop();
@@ -102,7 +102,11 @@ export default function BootScreen({ onEnter, onStart }) {
       setShowIdentity(true);
     };
 
-    setTimeout(()=>{setStarted(true);boot();},1500);
+    // The existing launch animation must finish before the boot sequence starts.
+    setTimeout(() => {
+      setStarted(true);
+      boot();
+    }, 1500);
   };
 
   return (
@@ -160,9 +164,6 @@ export default function BootScreen({ onEnter, onStart }) {
               </div>
 
               {showIdentity && (
-                /*
-                  <h1>{SYSTEM_IDENTITY.owner}</h1>
-                  <p>{SYSTEM_IDENTITY.role}</p>*/
                   <div className="boot-identity" data-impact="">
                     <button
                     type="button"

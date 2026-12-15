@@ -10,7 +10,7 @@ Hasnain's Archive is more than a conventional portfolio. It is a growing record 
 
 The experience follows:
 
-**Boot → Identity Core → Command Center → Projects → Tech Core → Experience → AI Lab → Future Builds**
+**Boot → Command Center → Identity Core / Projects / Tech Core / Experience / AI Lab / Future Builds**
 
 ## Why I Built It
 
@@ -55,36 +55,24 @@ Instead of treating every proposal as a blank page, RFPulse connects new RFP req
 
 ## Architecture
 
-```text
-Boot System
-    │
-    ▼
-Identity Core ──► Command Center
-                      │
-          ┌───────────┼───────────┐
-          ▼           ▼           ▼
-      Projects     Tech Core   Experience
-          │           │           │
-          └───────────┼───────────┘
-                      ▼
-                  AI Lab
-                      │
-                      ▼
-                 Future Builds
-```
+The boot screen opens the Command Center, which provides six independently maintained modules. Content lives in `src/data/`, layouts in `src/components/`, and styles in `src/styles/`. Audio and wall effects have their own source modules.
+
+**For developers:** [Maintainer guide and editing map](README2.0.md).
 
 ## Local Setup
 
 ```bash
 git clone https://github.com/hasnain1522/Hasnain-s-Archive.git
 cd Hasnain-s-Archive
-npm install
+npm ci
 npm run dev
 ```
 
 Production build:
 
 ```bash
+npm run check
+npm run lint
 npm run build
 ```
 
