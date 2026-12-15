@@ -45,6 +45,48 @@ function fracture(seed){
 }
 
 
+// Extend existing stone fractures, keeping their original paths visible.
+function spreadFractures(surface,wall){
+ const bounds=wall.getBoundingClientRect(), points=[], origins=[];
+ for(const hit of surface.querySelectorAll(".stone-impact")){
+  const box=hit.getBoundingClientRect();
+  origins.push({x:box.left+box.width/2-bounds.left,y:box.top+box.height/2-bounds.top});
+  const svg=hit.querySelector(".stone-fracture");
+  if(!svg)continue;
+  const matrix=svg.getScreenCTM();
+  const paths=[...svg.querySelectorAll('path[stroke="#090908"]')].map(p=>({p,length:p.getTotalLength()}));
+  // Sample the actual damage, rather than assume a bottom-to-top collapse.
+  if(matrix)for(const {p,length} of paths){
+   for(let i=0;i<=4;i++){
+    const pt=p.getPointAtLength(length*i/4).matrixTransform(matrix);
+    points.push({x:pt.x-bounds.left,y:pt.y-bounds.top});
+   }
+  }
+  paths.sort((a,b)=>b.length-a.length).slice(0,5).forEach(({p,length},i)=>{
+   const end=p.getPointAtLength(length),before=p.getPointAtLength(Math.max(0,length-9));
+   const direction=Math.atan2(end.y-before.y,end.x-before.x);
+   let x=end.x,y=end.y,d="M"+x+" "+y;
+   for(let j=0;j<5;j++){
+    const angle=direction+Math.sin((i+1)*3+j*2)*.48;
+    x+=Math.cos(angle)*(10+j*3);y+=Math.sin(angle)*(10+j*3);
+    d+=" L"+x.toFixed(1)+" "+y.toFixed(1);
+   }
+   for(const edge of [true,false]){
+    const extension=document.createElementNS(NS,"path");
+    extension.setAttribute("class","fracture-extension");
+    extension.setAttribute("d",d);extension.setAttribute("pathLength","1");
+    extension.setAttribute("fill","none");extension.setAttribute("stroke",edge?"#8e8777":"#090908");
+    extension.setAttribute("stroke-width",edge?"2.7":"1.9");
+    if(edge){extension.setAttribute("transform","translate(.45 1.1)");extension.setAttribute("opacity",".48");}
+    extension.style.animationDelay=(i*.025)+"s";
+    svg.append(extension);
+   }
+  });
+ }
+ if(!origins.length)origins.push({x:bounds.width/2,y:bounds.height/2});
+ return {points:points.length?points:origins,origins};
+}
+
 // Build individual textured bricks only when leaving the boot screen.
 // Reuse the browser's already-loaded wall texture without parsing its SVG URL.
 function collapseWall(wall){
@@ -56,26 +98,28 @@ function collapseWall(wall){
  const [tileW,tileH]=style.backgroundSize.split(" ").map(parseFloat);
  const bw=(tileW||192)/2,bh=(tileH||72)/2;
  const rows=Math.ceil(height/bh);
+ const {points,origins}=spreadFractures(surface,wall);
  const layer=document.createElement("div");layer.className="wall-brick-collapse";
  layer.style.setProperty("--brick-texture",style.backgroundImage);
  layer.style.setProperty("--brick-tile-size",style.backgroundSize);
  const fragment=document.createDocumentFragment(),bricks=[];
- // Bottom courses release first, with distinct delays within each course.
- for(let row=rows-1;row>=0;row--){
-  const course=[];
+ // Release bricks at the existing cracks, then propagate to undamaged areas.
+ for(let row=0;row<rows;row++){
   for(let col=0,x=row%2?-bw/2:0;x<width;col++,x+=bw){
-   course.push({x,y:row*bh,row,col});
+   const cx=x+bw/2,cy=row*bh+bh/2;
+   const distance=list=>Math.min(...list.map(pt=>Math.hypot(cx-pt.x,cy-pt.y)));
+   const score=.82*distance(points)+.18*distance(origins);
+   bricks.push({x,y:row*bh,row,col,score});
   }
-  if(row%2)course.reverse();
-  bricks.push(...course);
  }
+ bricks.sort((a,b)=>a.score-b.score);
  bricks.forEach((b,index)=>{
   const brick=document.createElement("div");brick.className="exit-brick";
   const hash=((b.row*73+b.col*41)%101)/101;
   brick.style.cssText=[
    "left:"+b.x+"px","top:"+b.y+"px","width:"+bw+"px","height:"+bh+"px",
    "background-position:"+(-b.x)+"px "+(-b.y)+"px",
-   "--release:"+(0.75+index/Math.max(1,bricks.length-1)*1.3)+"s",
+   "--release:"+(0.78+index/Math.max(1,bricks.length-1)*1.25)+"s",
    "--fall:"+(height-b.y+bh+100)+"px",
    "--drift:"+((hash-.5)*72)+"px",
    "--turn:"+((hash-.5)*100)+"deg",
