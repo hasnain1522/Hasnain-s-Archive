@@ -172,7 +172,7 @@ The ENTER ARCHIVE path applies a 0.75 wall exit timing multiplier and a 0.45 pre
 
 The boot hook preloads the track, decodes it, and constructs a repeating buffer using a 0.75 s starting position, 8.76 s loop length and 0.35 s crossfade. It falls back to HTML audio looping if Web Audio is unavailable. These values are specific to the current MP3. Do not copy them blindly to a replacement soundtrack.
 
-Keep playback initiated by an explicit user gesture. Voice announcements use their own audio controller, while the main theme is separate from the boot loop.
+Keep playback initiated by an explicit user gesture. ENTER ARCHIVE silently primes the preloaded main theme but leaves Intro.mp3 audible during wall collapse and the background/header reveal. App schedules the handover 180 ms before the first signature animation begins, using the same prelude timing calculation as the CSS. The existing intro fade-out overlaps the theme start. The subsequent reveal duration is calculated against the new soundtrack start to retain the two-second tail target. Refresh retains its original gesture behavior. If the browser rejects delayed playback, the visual archive still opens. Voice announcements use their own audio controller.
 
 ### Navigation persistence
 

@@ -13,6 +13,20 @@ const DEFAULT_REVEAL_MS = 19936;
 const WALL_EXIT_MS = 2400;
 const THEME_TAIL_SECONDS = 2;
 const THEME_PATH = "/sounds/voice/main_theme.mp3";
+const NAME_START_MS = 1661.3;
+const PRE_NAME_PACE = 0.45;
+const THEME_LEAD_MS = 180;
+
+// Reuse one preloaded media element, including across the silent unlock.
+function getTheme(ref) {
+  if (!ref.current) {
+    ref.current = new Audio(THEME_PATH);
+    ref.current.preload = "auto";
+    ref.current.volume = 0.8;
+    ref.current.loop = false;
+  }
+  return ref.current;
+}
 
 function resume() {
   try {
@@ -33,23 +47,26 @@ function resumeHome() {
 export default function App() {
   const theme = useRef(null);
   const pending = useRef(false);
+  const handoverStarted = useRef(false);
   const [entered, setEntered] = useState(resume);
   const [arriving, setArriving] = useState(false);
   const [fromBoot, setFromBoot] = useState(false);
   const [awaiting, setAwaiting] = useState(resumeHome);
   const [duration, setDuration] = useState(DEFAULT_REVEAL_MS);
+  const [preludeDuration, setPreludeDuration] = useState(DEFAULT_REVEAL_MS - WALL_EXIT_MS);
   const { startMusic, stopMusic } = useBootMusic(entered);
 
-  // The click/tap gesture unlocks playback, including on a home-page refresh.
+  useEffect(() => {
+    // Load the theme during the introduction rather than at the handover.
+    if (!entered || awaiting) getTheme(theme);
+  }, [entered, awaiting]);
+
+  // Home refresh retains its original gesture and soundtrack behavior.
   const playTheme = () => {
     if (pending.current) return;
     pending.current = true;
-    if (!theme.current) {
-      theme.current = new Audio(THEME_PATH);
-      theme.current.volume = 0.8;
-      theme.current.loop = false;
-    }
-    const audio = theme.current;
+    const audio = getTheme(theme);
+    audio.muted = false;
     audio.play().then(() => {
       if (Number.isFinite(audio.duration)) {
         setDuration(Math.max(0, (audio.duration - THEME_TAIL_SECONDS) * 1000));
@@ -65,6 +82,41 @@ export default function App() {
     });
   };
 
+  // The ENTER ARCHIVE gesture primes the same media element silently.
+  // Intro remains audible until the pre-signature cue.
+  const primeTheme = () => {
+    const audio = getTheme(theme);
+    audio.muted = true;
+    audio.play().then(() => {
+      if (!handoverStarted.current) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    }).catch(error => {
+      console.warn("Theme priming unavailable", error);
+    });
+  };
+
+  useEffect(() => {
+    if (!entered || !fromBoot || !arriving) return;
+    const nameStart = NAME_START_MS * PRE_NAME_PACE * preludeDuration / DEFAULT_REVEAL_MS;
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0 : Math.max(0, nameStart - THEME_LEAD_MS);
+    const timer = setTimeout(() => {
+      if (handoverStarted.current) return;
+      handoverStarted.current = true;
+      const audio = getTheme(theme);
+      audio.currentTime = 0;
+      audio.muted = false;
+      // Existing intro gain ramps down over 140 ms; the theme starts from zero.
+      stopMusic();
+      audio.play().catch(error => console.error("Archive soundtrack playback failed", error));
+    }, delay);
+    return () => clearTimeout(timer);
+  // stopMusic uses stable refs; avoid restarting the cue on unrelated renders.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entered, fromBoot, arriving, preludeDuration]);
+
   useEffect(() => {
     if (!arriving || !entered) return;
     const timer = setTimeout(() => setArriving(false), duration);
@@ -73,9 +125,8 @@ export default function App() {
 
   const enterSystem = () => {
     setFromBoot(true);
-    stopMusic();
-    playTheme();
-    // Wait for fracture growth and the brick-by-brick collapse to finish.
+    primeTheme();
+    // Keep the intro running during fracture growth and the brick-by-brick collapse to finish.
     setTimeout(() => {
       try {
         sessionStorage.setItem("archive-page", "archive");
@@ -85,10 +136,19 @@ export default function App() {
         // The archive still works when browser storage is disabled.
       }
       window.scrollTo(0, 0);
-      const audio = theme.current;
-      if (audio && !audio.paused && Number.isFinite(audio.duration)) {
-        setDuration(Math.max(250, (audio.duration - audio.currentTime - THEME_TAIL_SECONDS) * 1000));
-      }
+      const audio = getTheme(theme);
+      const themeBudget = Number.isFinite(audio.duration)
+        ? Math.max(250, (audio.duration - THEME_TAIL_SECONDS) * 1000)
+        : DEFAULT_REVEAL_MS;
+      // Preserve the previous click-to-name pacing. Scale the later reveal to
+      // the full theme, which now starts just before the signature.
+      const prelude = Math.max(250, themeBudget - WALL_EXIT_MS);
+      const nameStart = NAME_START_MS * PRE_NAME_PACE * prelude / DEFAULT_REVEAL_MS;
+      const cueDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0 : Math.max(0, nameStart - THEME_LEAD_MS);
+      setPreludeDuration(prelude);
+      setDuration(themeBudget + cueDelay);
+      setArriving(true);
       setEntered(true);
       setAwaiting(false);
     }, WALL_EXIT_MS);
@@ -101,7 +161,7 @@ export default function App() {
         <>
           <div
             inert={awaiting ? true : undefined}
-            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS, "--pre-name-pace": fromBoot ? 0.45 : 1 }}
+            style={{ visibility: awaiting ? "hidden" : undefined, "--archive-scale": duration / DEFAULT_REVEAL_MS, "--pre-name-pace": fromBoot ? PRE_NAME_PACE * preludeDuration / Math.max(250, duration) : 1 }}
             className={arriving ? "archive-arriving" : undefined}
           >
             <CommandCenter />
